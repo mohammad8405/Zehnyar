@@ -1871,8 +1871,17 @@ create policy "Only owner can read/write own vault"
       return false;
     }
 
+    function getCleanSupabaseOrigin(rawUrl) {
+      try {
+        const u = new URL(String(rawUrl || '').trim());
+        return u.origin;
+      } catch (e) {
+        return String(rawUrl || '').trim().replace(/\/+$/, '');
+      }
+    }
+
     async function supabaseAuthRequest(endpoint, bodyObj) {
-      const base = cloudCfg.url.replace(/\/+$/, '');
+      const base = getCleanSupabaseOrigin(cloudCfg.url);
       const res = await fetch(`${base}/auth/v1/${endpoint}`, {
         method: 'POST',
         headers: {
@@ -1911,7 +1920,7 @@ create policy "Only owner can read/write own vault"
           ? await encryptJsonPayload(state, activePassphrase)
           : state;
 
-        const base = cloudCfg.url.replace(/\/+$/, '');
+        const base = getCleanSupabaseOrigin(cloudCfg.url);
         const res = await fetch(`${base}/rest/v1/user_vault?on_conflict=user_id`, {
           method: 'POST',
           headers: {
@@ -1937,10 +1946,14 @@ create policy "Only owner can read/write own vault"
       }
     }
 
-    async function pullFromSupabase(retried = false) {
+    let isPullingCloud = false;
+
+    async function pullFromSupabase(silent = false, retried = false) {
       if (!cloudCfg.url || !cloudCfg.anonKey || !cloudCfg.accessToken || !cloudCfg.userId) return;
+      if (isPullingCloud && !retried) return;
+      isPullingCloud = true;
       try {
-        const base = cloudCfg.url.replace(/\/+$/, '');
+        const base = getCleanSupabaseOrigin(cloudCfg.url);
         const res = await fetch(`${base}/rest/v1/user_vault?user_id=eq.${encodeURIComponent(cloudCfg.userId)}&select=payload`, {
           headers: {
             'apikey': cloudCfg.anonKey,
@@ -1948,7 +1961,8 @@ create policy "Only owner can read/write own vault"
           }
         });
         if (res.status === 401 && !retried && await refreshSupabaseSession()) {
-          return pullFromSupabase(true);
+          isPullingCloud = false;
+          return pullFromSupabase(silent, true);
         }
         if (!res.ok) throw new Error('خطا در دریافت از سرور');
         const rows = await res.json();
@@ -1959,7 +1973,7 @@ create policy "Only owner can read/write own vault"
         let remoteData = rows[0].payload;
         if (remoteData.encrypted === true && remoteData.ct) {
           if (!activePassphrase) {
-            showToast('دیتای روی سرور رمزنگاری شده؛ اول رمز E2EE خودت رو وارد کن 🔐');
+            if (!silent) showToast('دیتای روی سرور رمزنگاری شده؛ اول رمز E2EE خودت رو وارد کن 🔐');
             return;
           }
           remoteData = await decryptJsonPayload(remoteData, activePassphrase);
@@ -1968,13 +1982,25 @@ create policy "Only owner can read/write own vault"
           state = { ...createInitialData(), ...remoteData };
           await persistState(false);
           renderAll();
-          showToast('آخرین نسخه از سرور دریافت و به‌روز شد ☁️');
-        } else {
+          showToast('تغییرات جدید از سرور همگام‌سازی شد ☁️');
+        } else if (!silent) {
           await pushToSupabase(false);
         }
       } catch (err) {
-        showToast('نتونستم از سرور بخونم (ممکنه رمز E2EE متفاوت باشه یا اینترنت قطع باشه).');
+        if (!silent) showToast('نتونستم از سرور بخونم (ممکنه رمز E2EE متفاوت باشه یا اینترنت قطع باشه).');
+      } finally {
+        isPullingCloud = false;
       }
+    }
+
+    let autoSyncTimer = null;
+    function startAutoCloudPull() {
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+      autoSyncTimer = setInterval(() => {
+        if (document.visibilityState === 'visible' && document.getElementById('lockScreen').classList.contains('hidden')) {
+          pullFromSupabase(true);
+        }
+      }, 20000);
     }
 
     /* =====================================================================
@@ -2790,6 +2816,7 @@ create policy "Only owner can read/write own vault"
           document.getElementById('lockScreen').classList.add('hidden');
           renderAll();
           showToast('خوش برگشتی! قفل با موفقیت باز شد 🌿');
+          pullFromSupabase(true);
         } catch (err) {
           showToast('رمز اشتباهه! دوباره امتحان کن.');
         }
@@ -2809,7 +2836,7 @@ create policy "Only owner can read/write own vault"
           showToast('همه فیلدهای اتصال و ایمیل/رمز رو پر کن.');
           return;
         }
-        cloudCfg.url = url;
+        cloudCfg.url = getCleanSupabaseOrigin(url);
         cloudCfg.anonKey = key;
         cloudCfg.email = email;
         saveCloudConfig();
@@ -2843,7 +2870,7 @@ create policy "Only owner can read/write own vault"
 
       document.getElementById('sbSignInBtn').addEventListener('click', () => handleSupabaseAuth('signin'));
       document.getElementById('sbSignUpBtn').addEventListener('click', () => handleSupabaseAuth('signup'));
-      document.getElementById('sbSyncNowBtn').addEventListener('click', pullFromSupabase);
+      document.getElementById('sbSyncNowBtn').addEventListener('click', () => pullFromSupabase(false));
       document.getElementById('sbSignOutBtn').addEventListener('click', () => {
         cloudCfg.accessToken = '';
         cloudCfg.refreshToken = '';
@@ -2971,13 +2998,26 @@ create policy "Only owner can read/write own vault"
     setupPwa();
     const needsUnlock = loadInitialState();
     bindEvents();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && document.getElementById('lockScreen').classList.contains('hidden')) {
+        pullFromSupabase(true);
+      }
+    });
+    window.addEventListener('focus', () => {
+      if (document.getElementById('lockScreen').classList.contains('hidden')) {
+        pullFromSupabase(true);
+      }
+    });
+
     if (needsUnlock) {
       applyTheme();
       document.getElementById('lockScreen').classList.remove('hidden');
     } else {
       renderAll();
+      pullFromSupabase(true);
     }
     startDeckTicker();
+    startAutoCloudPull();
   </script>
 </body>
 </html>
