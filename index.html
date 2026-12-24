@@ -1,0 +1,2983 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2E7D63" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ذهن‌یار" />
+  <title>ذهن‌یار — فضای آرام ذهن و کارها</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23349978'/%3E%3Cstop offset='100%25' stop-color='%231F5F4B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='48' fill='url(%23g)'/%3E%3Crect x='42' y='52' width='108' height='88' rx='22' fill='%23FFFFFF' opacity='0.95'/%3E%3Crect x='58' y='74' width='76' height='12' rx='6' fill='%23349978'/%3E%3Crect x='58' y='98' width='52' height='12' rx='6' fill='%23E09F3E'/%3E%3Ccircle cx='138' cy='124' r='16' fill='%23E09F3E'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='48' fill='%232E7D63'/%3E%3Crect x='42' y='52' width='108' height='88' rx='22' fill='%23FFFFFF'/%3E%3Crect x='58' y='74' width='76' height='12' rx='6' fill='%232E7D63'/%3E%3Crect x='58' y='98' width='52' height='12' rx='6' fill='%23E09F3E'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F3F7F4;
+      --bg-gradient: radial-gradient(circle at 12% 8%, #E1F1E9 0%, transparent 42%),
+                     radial-gradient(circle at 88% 15%, #FDF3DF 0%, transparent 38%),
+                     linear-gradient(180deg, #F1F6F3 0%, #F7FAF8 60%, #FAFBF9 100%);
+      --surface: #FFFFFF;
+      --surface-soft: #F3F8F5;
+      --surface-elevated: rgba(255, 255, 255, 0.92);
+      --border: #D9E8E0;
+      --border-strong: #BFD8CB;
+      --text: #182923;
+      --text-muted: #5C736A;
+      --text-light: #899E96;
+
+      --sage: #2E7D63;
+      --sage-strong: #1F5F4B;
+      --sage-soft: #E2F2EB;
+      --sage-glow: rgba(46, 125, 99, 0.22);
+
+      --amber: #D97706;
+      --amber-strong: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-glow: rgba(217, 119, 6, 0.22);
+
+      --violet: #6D5BD0;
+      --violet-soft: #EFEBFD;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --rose-border: #FECDD3;
+      --sky: #0284C7;
+      --sky-soft: #E0F2FE;
+
+      --shadow-sm: 0 4px 14px rgba(24, 62, 48, 0.06);
+      --shadow-md: 0 14px 34px rgba(24, 62, 48, 0.11);
+      --shadow-deck: 0 18px 42px rgba(24, 62, 48, 0.14);
+      --shadow-nav: 0 -6px 24px rgba(24, 62, 48, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0D1513;
+      --bg-gradient: radial-gradient(circle at 15% 10%, rgba(46, 125, 99, 0.18) 0%, transparent 45%),
+                     radial-gradient(circle at 85% 20%, rgba(217, 119, 6, 0.10) 0%, transparent 40%),
+                     linear-gradient(180deg, #0B1210 0%, #0F1916 55%, #111D1A 100%);
+      --surface: #162420;
+      --surface-soft: #1C2E29;
+      --surface-elevated: rgba(22, 36, 32, 0.94);
+      --border: #273E37;
+      --border-strong: #35544B;
+      --text: #ECF5F1;
+      --text-muted: #97B0A7;
+      --text-light: #69837A;
+
+      --sage: #4ADEAC;
+      --sage-strong: #6EE7BE;
+      --sage-soft: rgba(74, 222, 172, 0.14);
+      --sage-glow: rgba(74, 222, 172, 0.20);
+
+      --amber: #FBBF24;
+      --amber-strong: #FCD34D;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --amber-glow: rgba(251, 191, 36, 0.20);
+
+      --violet: #A78BFA;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --rose: #FB7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --rose-border: rgba(251, 113, 133, 0.32);
+      --sky: #38BDF8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.26);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.38);
+      --shadow-deck: 0 20px 44px rgba(0, 0, 0, 0.45);
+      --shadow-nav: 0 -6px 26px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.14s ease, background var(--transition), border-color var(--transition), opacity var(--transition), box-shadow var(--transition);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 14px 104px;
+      min-height: 100vh;
+    }
+
+    /* =====================================================================
+       هدر بالا
+       ===================================================================== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #349978, #1F5F4B);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      color: #FFFFFF;
+      box-shadow: 0 7px 18px var(--sage-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sync-pill:hover {
+      border-color: var(--sage);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .sync-dot.online {
+      background: var(--sage);
+      box-shadow: 0 0 0 3px var(--sage-soft);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--sage);
+    }
+
+    /* =====================================================================
+       نوار ابزار بخش‌ها و دکمه‌های اصلی
+       ===================================================================== */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-primary {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #2E7D63, #1F5F4B);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px var(--sage-glow);
+      white-space: nowrap;
+    }
+
+    .btn-amber {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #E58E17, #D97706);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px var(--amber-glow);
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+    }
+
+    .segmented-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seg-btn {
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .seg-btn.active {
+      background: var(--sage-soft);
+      color: var(--sage-strong);
+    }
+
+    /* =====================================================================
+       تب ۱: دک شناور داینامیک (Dynamic Floating Card Stack)
+       ===================================================================== */
+    .mind-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .deck-stage-wrap {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .deck-stage {
+      position: relative;
+      min-height: 288px;
+      perspective: 1100px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .mind-float-card {
+      position: absolute;
+      inset: 0;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-deck);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.45s ease,
+                  filter 0.45s ease,
+                  border-color 0.3s ease;
+      will-change: transform, opacity;
+    }
+
+    .mind-float-card[data-pos="0"] {
+      z-index: 30;
+      transform: translateY(0) scale(1) rotate(0deg);
+      opacity: 1;
+      pointer-events: auto;
+      animation: gentleFloat 5.2s ease-in-out infinite;
+    }
+
+    .mind-float-card[data-pos="0"].is-paused {
+      animation-play-state: paused;
+    }
+
+    /* انیمیشن بُر خوردن کارت: کارت جدید از زیر میاد بیرون و می‌شینه رو */
+    .mind-float-card[data-pos="0"].anim-rise-next {
+      animation: cardRiseFromUnder 0.62s cubic-bezier(0.22, 1, 0.36, 1) both,
+                 gentleFloat 5.2s ease-in-out 0.65s infinite;
+    }
+
+    .mind-float-card[data-pos="0"].anim-rise-prev {
+      animation: cardRiseFromSide 0.56s cubic-bezier(0.22, 1, 0.36, 1) both,
+                 gentleFloat 5.2s ease-in-out 0.60s infinite;
+    }
+
+    /* کارت قبلی با حرکت نرم می‌ره زیر دسته */
+    .mind-float-card.anim-tuck-under {
+      z-index: 25 !important;
+      animation: cardTuckUnder 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+
+    .mind-float-card[data-pos="1"] {
+      z-index: 20;
+      transform: translateY(15px) scale(0.95) rotate(-1.2deg);
+      opacity: 0.84;
+      pointer-events: none;
+    }
+
+    .mind-float-card[data-pos="2"] {
+      z-index: 10;
+      transform: translateY(28px) scale(0.90) rotate(1.4deg);
+      opacity: 0.58;
+      pointer-events: none;
+    }
+
+    .mind-float-card[data-pos="hidden"] {
+      z-index: 1;
+      transform: translateY(34px) scale(0.86);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.004); }
+    }
+
+    @keyframes cardRiseFromUnder {
+      0%   { transform: translateY(22px) translateX(-28px) scale(0.92) rotate(-3.5deg); opacity: 0.78; }
+      45%  { transform: translateY(-12px) translateX(14px) scale(1.02) rotate(1.4deg); opacity: 1; }
+      100% { transform: translateY(0) translateX(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes cardRiseFromSide {
+      0%   { transform: translateY(16px) translateX(34px) scale(0.93) rotate(3deg); opacity: 0.8; }
+      48%  { transform: translateY(-10px) translateX(-10px) scale(1.015) rotate(-1deg); opacity: 1; }
+      100% { transform: translateY(0) translateX(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes cardTuckUnder {
+      0%   { transform: translateY(0) translateX(0) scale(1) rotate(0deg); opacity: 1; z-index: 35; }
+      42%  { transform: translateY(-8px) translateX(52px) scale(0.96) rotate(4.2deg); opacity: 0.92; z-index: 25; }
+      100% { transform: translateY(24px) translateX(0) scale(0.91) rotate(1.2deg); opacity: 0.58; z-index: 10; }
+    }
+
+    /* نوار پیشرفت دور تا دور کارت (Perimeter SVG Border) */
+    .deck-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      overflow: visible;
+    }
+
+    .deck-border-track {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 2;
+      opacity: 0.45;
+    }
+
+    .deck-border-progress {
+      fill: none;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      transition: stroke-dashoffset 0.1s linear;
+    }
+
+    .mind-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-mood { background: var(--violet-soft); color: var(--violet); }
+    .tag-thought { background: var(--sage-soft); color: var(--sage-strong); }
+    .tag-problem { background: var(--rose-soft); color: var(--rose); }
+    .tag-goal { background: var(--amber-soft); color: var(--amber-strong); }
+    .tag-idea { background: var(--sky-soft); color: var(--sky); }
+
+    .card-date-meta {
+      font-size: 11px;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .mind-card-title {
+      margin: 0 0 8px;
+      font-size: 17.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .mind-card-body {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-line;
+    }
+
+    .mind-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+
+    .notes-count-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    .card-footer-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-action-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--sage-soft);
+      color: var(--sage-strong);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip-action-btn.amber {
+      background: var(--amber-soft);
+      color: var(--amber-strong);
+    }
+
+    .deck-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .deck-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .deck-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .deck-circle-btn.playing {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-strong);
+    }
+
+    .deck-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .deck-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: all 0.25s ease;
+    }
+
+    .deck-dot.active {
+      width: 22px;
+      background: var(--sage);
+    }
+
+    .deck-status-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       نمای لیستی کارت‌های دغدغه
+       ===================================================================== */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .filter-pill.active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-strong);
+    }
+
+    .cards-stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mind-list-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color var(--transition), transform 0.16s ease;
+    }
+
+    .mind-list-card:hover {
+      border-color: var(--sage);
+      transform: translateY(-1px);
+    }
+
+    .mind-list-card.is-resolved {
+      opacity: 0.72;
+      background: var(--surface-soft);
+    }
+
+    .mind-list-card h3 {
+      margin: 6px 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .mind-list-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* =====================================================================
+       تب ۲: کارهای من (To-Do List با شرح کار)
+       ===================================================================== */
+    .todo-add-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .text-input, .text-area, .select-input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .text-area {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .text-input:focus, .text-area:focus, .select-input:focus {
+      border-color: var(--sage);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--sage-glow);
+    }
+
+    .todo-add-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prio-toggle {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .prio-toggle.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber-strong);
+    }
+
+    .todo-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.42s ease 0.24s,
+                  background 0.35s ease 0.2s,
+                  border-color var(--transition),
+                  transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .todo-card.is-important:not(.is-done) {
+      border-color: rgba(217, 119, 6, 0.48);
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.08), var(--shadow-sm);
+    }
+
+    .todo-card.is-done {
+      opacity: 0.56;
+      background: var(--surface-soft);
+      transform: scale(0.988);
+    }
+
+    .todo-card.is-leaving {
+      opacity: 0;
+      transform: translateX(-16px) scale(0.96);
+    }
+
+    @keyframes checkPop {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.24); }
+      100% { transform: scale(1); }
+    }
+
+    .todo-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .todo-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .todo-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      border: 2px solid var(--sage);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 14px;
+      color: transparent;
+    }
+
+    .todo-card.is-done .todo-check {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+      animation: checkPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .todo-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .todo-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    /* خط‌خوردگی انیمیشنی از راست به چپ روی متن کار */
+    .todo-title-text {
+      position: relative;
+      display: inline;
+      background-image: linear-gradient(currentColor, currentColor);
+      background-position: right 54%;
+      background-repeat: no-repeat;
+      background-size: 0% 2px;
+      transition: background-size 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.35s ease 0.16s;
+    }
+
+    .todo-card.is-done .todo-title-text {
+      background-size: 100% 2px;
+      color: var(--text-muted);
+    }
+
+    .todo-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+
+    .mini-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .mini-badge.imp {
+      background: var(--amber-soft);
+      color: var(--amber-strong);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    .mini-badge.linked {
+      background: var(--sage-soft);
+      color: var(--sage-strong);
+      border-color: transparent;
+    }
+
+    .todo-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    .mini-icon-btn.danger:hover {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .todo-desc-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      white-space: pre-line;
+    }
+
+    /* =====================================================================
+       تایم‌لاین یادداشت‌های پیگیری داخل مودال دغدغه
+       ===================================================================== */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0 12px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .timeline-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--sage);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+
+    .timeline-item-meta {
+      font-size: 10.5px;
+      color: var(--text-light);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .timeline-item-text {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .inline-add-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    /* =====================================================================
+       امنیت، سینک ابری و پیش‌نمایش زنده E2EE
+       ===================================================================== */
+    .security-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+
+    .security-tab-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .security-tab-btn.active {
+      background: var(--surface);
+      color: var(--sage-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-callout {
+      background: var(--sage-soft);
+      border: 1px solid rgba(46, 125, 99, 0.25);
+      border-radius: 13px;
+      padding: 11px 12px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .info-callout.warn {
+      background: var(--amber-soft);
+      border-color: rgba(217, 119, 6, 0.30);
+    }
+
+    .cipher-preview {
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.55;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      word-break: break-all;
+      max-height: 110px;
+      overflow-y: auto;
+      color: var(--sage-strong);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    /* =====================================================================
+       ناوبری پایین (۲ تب اصلی)
+       ===================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      box-shadow: var(--shadow-nav);
+      pointer-events: auto;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-tab {
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .nav-tab.active {
+      background: var(--sage-soft);
+      color: var(--sage-strong);
+    }
+
+    .nav-count {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--surface);
+      color: inherit;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* =====================================================================
+       مودال‌ها و صفحه قفل E2EE
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 18, 0.54);
+      backdrop-filter: blur(5px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      max-height: 88vh;
+      overflow-y: auto;
+      animation: slideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions > button {
+      flex: 1;
+      height: 42px;
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      width: calc(100% - 28px);
+      max-width: 460px;
+    }
+
+    .toast-wrap.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-box {
+      background: #182923;
+      color: #FFFFFF;
+      padding: 12px 15px;
+      border-radius: 15px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .toast-box {
+      background: #223B33;
+      border: 1px solid #35544B;
+    }
+
+    .toast-undo {
+      color: #FCD34D;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.16);
+      white-space: nowrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 400px) {
+      .app-shell { padding: 10px 10px 100px; }
+      .deck-stage { min-height: 306px; }
+      .mind-card-title { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- هدر بالا -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌿</div>
+        <div class="brand-text">
+          <h1>ذهن‌یار</h1>
+          <span>فضای آرام ذهن و کارها</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="sync-pill" id="openSecurityBtn" title="سینک ابری، رمزنگاری و بکاپ">
+          <span class="sync-dot" id="syncStatusDot"></span>
+          <span id="syncStatusText">محلی</span>
+          <span id="e2eeLockBadge" class="hidden" title="رمزنگاری E2EE فعال است">🔐</span>
+        </button>
+        <button type="button" class="icon-btn hidden" id="quickLockBtn" title="قفل کردن صفحه">🔒</button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="تغییر تم شب و روز" title="تغییر تم شب و روز">🌙</button>
+      </div>
+    </header>
+
+    <!-- =================================================================
+         تب ۱ (صفحه اصلی): ذهنِ من — دغدغه‌ها و دک شناور داینامیک
+         ================================================================= -->
+    <main id="tabMind" aria-label="ذهن من و دغدغه‌ها">
+      <div class="section-head">
+        <h2 class="section-title"><span>💭</span> ذهنِ من</h2>
+        <button type="button" class="btn-primary" id="openNewMindBtn">+ دغدغه جدید</button>
+      </div>
+
+      <div class="mind-controls-row">
+        <div class="segmented-switch" role="tablist" aria-label="نحوه نمایش دغدغه‌ها">
+          <button type="button" class="seg-btn active" data-mind-view="deck">✨ دک شناور</button>
+          <button type="button" class="seg-btn" data-mind-view="list">📑 همه کارت‌ها</button>
+        </div>
+        <div class="segmented-switch" role="tablist" aria-label="فیلتر وضعیت دغدغه‌ها">
+          <button type="button" class="seg-btn active" data-mind-status="active">در جریان</button>
+          <button type="button" class="seg-btn" data-mind-status="resolved">حل‌شده</button>
+        </div>
+      </div>
+
+      <!-- نمای دک شناور داینامیک -->
+      <section id="mindDeckSection" aria-label="دک شناور دغدغه‌ها">
+        <div class="deck-stage-wrap">
+          <div class="deck-stage" id="deckStage"></div>
+          <div class="deck-nav-bar" id="deckNavBar">
+            <div class="deck-nav-group">
+              <button type="button" class="deck-circle-btn" id="deckPrevBtn" title="کارت قبلی" aria-label="کارت قبلی">→</button>
+              <button type="button" class="deck-circle-btn playing" id="deckPlayPauseBtn" title="توقف یا ادامه چرخش خودکار" aria-label="توقف یا ادامه چرخش خودکار">⏸</button>
+              <button type="button" class="deck-circle-btn" id="deckNextBtn" title="کارت بعدی" aria-label="کارت بعدی">←</button>
+            </div>
+            <div class="deck-dots" id="deckDots"></div>
+            <span class="deck-status-text" id="deckCounter">۰ / ۰</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- نمای لیستی همه‌ی کارت‌ها -->
+      <section id="mindListSection" class="hidden" aria-label="لیست همه دغدغه‌ها">
+        <div class="cards-stack-list" id="mindListContainer"></div>
+      </section>
+    </main>
+
+    <!-- =================================================================
+         تب ۲: کارهای من (To-Do List ساده + شرح کار)
+         ================================================================= -->
+    <section id="tabTodo" class="hidden" aria-label="کارهای من">
+      <div class="section-head">
+        <h2 class="section-title"><span>✅</span> کارهای من</h2>
+        <span class="card-date-meta" id="todoSummaryText">۰ کار در جریان</span>
+      </div>
+
+      <div class="todo-add-box">
+        <input type="text" class="text-input" id="newTodoTitleInput" placeholder="چه کاری رو می‌خوای انجام بدی؟" autocomplete="off" />
+        <textarea class="text-area hidden" id="newTodoDescInput" placeholder="شرح کار (جزئیات، نکات، مراحل یا لینک...)"></textarea>
+        <div class="todo-add-footer">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="prio-toggle" id="toggleNewTodoDescBtn">📝 شرح کار</button>
+            <button type="button" class="prio-toggle" id="toggleNewTodoImpBtn">🔥 مهم</button>
+          </div>
+          <button type="button" class="btn-primary" id="addTodoBtn">+ افزودن کار</button>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="todoFilterPills">
+        <button type="button" class="filter-pill active" data-todo-filter="active">در جریان</button>
+        <button type="button" class="filter-pill" data-todo-filter="important">🔥 مهم‌ها</button>
+        <button type="button" class="filter-pill" data-todo-filter="done">انجام‌شده</button>
+        <button type="button" class="filter-pill" data-todo-filter="all">همه</button>
+      </div>
+
+      <div class="cards-stack-list" id="todoListContainer"></div>
+    </section>
+  </div>
+
+  <!-- نوار ناوبری پایین -->
+  <nav class="bottom-nav" aria-label="منوی اصلی">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab active" data-tab="mind">
+        <span>💭</span>
+        <span>ذهنِ من</span>
+        <span class="nav-count" id="mindNavCount">۰</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="todo">
+        <span>✅</span>
+        <span>کارهای من</span>
+        <span class="nav-count" id="todoNavCount">۰</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- مودال افزودن یا ویرایش کارت دغدغه -->
+  <div class="modal-backdrop" id="mindEditorModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="mindEditorTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="mindEditorTitle">ثبت دغدغه جدید</h3>
+        <button type="button" class="modal-close" data-close-modal="mindEditorModal">✕</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="mindTitleInput">عنوان کوتاه (چی ذهنمو درگیر کرده؟)</label>
+        <input type="text" class="text-input" id="mindTitleInput" placeholder="مثلاً: خستگی ذهنی این هفته، یا تصمیم درباره پروژه..." autocomplete="off" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="mindTagSelect">جنس موضوع</label>
+        <select class="select-input" id="mindTagSelect">
+          <option value="thought">💭 درگیری فکری</option>
+          <option value="mood">🌧️ حال و هوا / روانی</option>
+          <option value="problem">🧩 مشکلی که باید حل شه</option>
+          <option value="goal">🎯 چیزی که روش کار می‌کنم</option>
+          <option value="idea">💡 ایده و یادداشت</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="mindBodyInput">شرح آزاد (هر چقدر دوست داری راحت بنویس)</label>
+        <textarea class="text-area" id="mindBodyInput" style="min-height: 110px;" placeholder="اینجا فضای امن خودته؛ لازم نیست حتماً شبیه تسک باشه..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close-modal="mindEditorModal">انصراف</button>
+        <button type="button" class="btn-primary" id="saveMindBtn">ذخیره کارت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال مشاهده، پیگیری و تبدیل دغدغه به تسک -->
+  <div class="modal-backdrop" id="mindDetailModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="detailMindTitle">
+      <div class="modal-header">
+        <span class="tag-pill tag-thought" id="detailMindTag">💭 درگیری فکری</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="mini-icon-btn" id="detailEditMindBtn" title="ویرایش">✏️</button>
+          <button type="button" class="mini-icon-btn danger" id="detailDeleteMindBtn" title="حذف">🗑️</button>
+          <button type="button" class="modal-close" data-close-modal="mindDetailModal">✕</button>
+        </div>
+      </div>
+
+      <h3 id="detailMindTitle" style="margin:0 0 8px; font-size:17px; font-weight:800;"></h3>
+      <p id="detailMindBody" style="margin:0 0 14px; font-size:13.5px; line-height:1.8; color:var(--text-muted); white-space:pre-line;"></p>
+
+      <div style="border-top:1px dashed var(--border); padding-top:12px;">
+        <div style="font-size:12.5px; font-weight:800; margin-bottom:6px;">🪜 یادداشت‌های پیگیری (پیشرفت روی این موضوع)</div>
+        <div class="timeline-list" id="detailTimelineList"></div>
+        <div class="inline-add-row">
+          <input type="text" class="text-input" id="newMindNoteInput" placeholder="یه فکر، آپدیت یا قدم جدید اضافه کن..." autocomplete="off" />
+          <button type="button" class="btn-primary" id="addMindNoteBtn">ثبت</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-amber" id="spawnTodoFromMindBtn">⚡ تبدیل به کار (To-Do)</button>
+        <button type="button" class="btn-secondary" id="toggleResolveMindBtn">✓ حل شد / آرشیو</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال ویرایش کار (To-Do) -->
+  <div class="modal-backdrop" id="todoEditModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="todoEditModalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="todoEditModalTitle">ویرایش کار</h3>
+        <button type="button" class="modal-close" data-close-modal="todoEditModal">✕</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="editTodoTitle">عنوان کار</label>
+        <input type="text" class="text-input" id="editTodoTitle" autocomplete="off" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="editTodoDesc">شرح کار</label>
+        <textarea class="text-area" id="editTodoDesc" style="min-height: 110px;" placeholder="توضیحات و جزئیات کار..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close-modal="todoEditModal">انصراف</button>
+        <button type="button" class="btn-primary" id="saveTodoEditBtn">ذخیره تغییرات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال امنیت، رمزنگاری E2EE و همگام‌سازی ابری Supabase -->
+  <div class="modal-backdrop" id="securityModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="securityModalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="securityModalTitle">🛡️ امنیت، رمزنگاری و همگام‌سازی ابری</h3>
+        <button type="button" class="modal-close" data-close-modal="securityModal">✕</button>
+      </div>
+
+      <div class="security-tabs" role="tablist">
+        <button type="button" class="security-tab-btn active" data-sec-tab="e2ee">🔐 رمزنگاری E2EE</button>
+        <button type="button" class="security-tab-btn" data-sec-tab="cloud">☁️ سرور Supabase</button>
+        <button type="button" class="security-tab-btn" data-sec-tab="backup">💾 بکاپ و SQL</button>
+      </div>
+
+      <!-- پنل ۱: رمزنگاری سمت کلاینت (AES-256-GCM) -->
+      <div id="secPanelE2EE">
+        <div class="info-callout">
+          <strong>لایه ۳ امنیت (End-to-End Encryption):</strong><br/>
+          وقتی رمز قفل شخصی بذاری، مرورگر خودت با الگوریتم <strong>PBKDF2 + AES-256-GCM</strong> همه‌ی دغدغه‌ها و کارهات رو <em>قبل از ارسال به سرور</em> رمزنگاری می‌کنه. حتی مدیر سرور هم فقط متن رمز‌شده می‌بینه.
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="e2eePassInput">رمز قفل شخصی (Passphrase)</label>
+          <input type="password" class="text-input" id="e2eePassInput" placeholder="مثلاً یک عبارت قوی که فقط خودت بلدی..." autocomplete="new-password" />
+        </div>
+
+        <div class="modal-actions" style="margin-top:8px; margin-bottom:14px;">
+          <button type="button" class="btn-primary" id="enableE2eeBtn">🔐 فعال‌سازی / تغییر رمز</button>
+          <button type="button" class="btn-secondary" id="disableE2eeBtn">برداشتن رمز</button>
+        </div>
+
+        <div class="field-group">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span class="field-label">🧪 بازرسی زنده: دیتای تو روی سرور این شکلی ذخیره می‌شه</span>
+            <button type="button" class="chip-action-btn" id="testEncryptBtn">تست رمزنگاری</button>
+          </div>
+          <div class="cipher-preview" id="cipherPreviewBox">برای دیدن خروجی واقعی AES-256-GCM روی «تست رمزنگاری» بزن.</div>
+        </div>
+      </div>
+
+      <!-- پنل ۲: اتصال به سرور شخصی Supabase -->
+      <div id="secPanelCloud" class="hidden">
+        <div class="info-callout">
+          <strong>لایه ۱ و ۲ امنیت (Auth + Row Level Security):</strong><br/>
+          آدرس پروژه و کلید عمومی (Anon Key) اکانت رایگان Supabase خودت رو وارد کن و با ایمیل خودت لاگین شو تا بین گوشی و لپ‌تاپ سینک شه.
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="sbUrlInput">Supabase Project URL</label>
+          <input type="url" class="text-input" dir="ltr" id="sbUrlInput" placeholder="https://xxxxx.supabase.co" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sbKeyInput">Supabase Publishable / Anon Key</label>
+          <input type="text" class="text-input" dir="ltr" id="sbKeyInput" placeholder="sb_publishable_..." autocomplete="off" />
+        </div>
+
+        <div id="sbAuthLoggedOutBox">
+          <div class="field-group">
+            <label class="field-label" for="sbEmailInput">ایمیل اکانت شخصی</label>
+            <input type="email" class="text-input" dir="ltr" id="sbEmailInput" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sbPassInput">رمز عبور اکانت</label>
+            <input type="password" class="text-input" dir="ltr" id="sbPassInput" placeholder="حداقل ۶ کاراکتر" autocomplete="current-password" />
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-primary" id="sbSignInBtn">ورود و سینک</button>
+            <button type="button" class="btn-secondary" id="sbSignUpBtn">ثبت‌نام جدید</button>
+          </div>
+        </div>
+
+        <div id="sbAuthLoggedInBox" class="hidden">
+          <div class="info-callout" id="sbLoggedUserInfo">متصل به اکانت ابری</div>
+          <div class="modal-actions">
+            <button type="button" class="btn-primary" id="sbSyncNowBtn">☁️ همگام‌سازی الان</button>
+            <button type="button" class="btn-secondary" id="sbSignOutBtn">خروج از حساب</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- پنل ۳: بکاپ JSON + کد SQL آماده برای دیتابیس Supabase -->
+      <div id="secPanelBackup" class="hidden">
+        <div class="modal-actions" style="margin-top:0; margin-bottom:14px;">
+          <button type="button" class="btn-primary" id="exportBackupBtn">⬇️ دانلود بکاپ JSON</button>
+          <button type="button" class="btn-secondary" id="importBackupBtn">⬆️ بازیابی بکاپ</button>
+          <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden" />
+        </div>
+
+        <div class="field-group">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span class="field-label">🛠️ کد SQL ساخت جدول و قفل RLS در Supabase</span>
+            <button type="button" class="chip-action-btn" id="copySqlBtn">کپی کد SQL</button>
+          </div>
+          <pre class="cipher-preview" id="supabaseSqlCode" style="max-height:170px; margin:0;"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- صفحه قفل E2EE هنگام بازگشایی امن -->
+  <div class="lock-screen hidden" id="lockScreen">
+    <div class="lock-card">
+      <div style="font-size:38px; margin-bottom:8px;">🔐</div>
+      <h2 style="margin:0 0 6px; font-size:18px; font-weight:800;">ذهن‌یار قفل است</h2>
+      <p style="margin:0 0 16px; font-size:12.5px; color:var(--text-muted); line-height:1.7;">
+        رمز قفل شخصی (E2EE) رو وارد کن تا کارت‌های رمزنگاری‌شده فقط توی مرورگر خودت باز بشن.
+      </p>
+      <div class="field-group">
+        <input type="password" class="text-input" id="unlockPassInput" placeholder="رمز قفل شخصی..." autocomplete="current-password" />
+      </div>
+      <button type="button" class="btn-primary" id="unlockAppBtn" style="width:100%; height:44px;">باز کردن قفل</button>
+    </div>
+  </div>
+
+  <!-- اعلان Toast -->
+  <div class="toast-wrap" id="toastWrap" role="status" aria-live="polite">
+    <div class="toast-box">
+      <span id="toastText"></span>
+      <button type="button" class="toast-undo hidden" id="toastUndoBtn">بازگردانی</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ۱. تنظیمات پایه، کلیدهای حافظه و برچسب‌ها
+       ===================================================================== */
+    const STORAGE_KEY = 'zehnyar_app_v1';
+    const VAULT_META_KEY = 'zehnyar_vault_meta_v1';
+    const CLOUD_CFG_KEY = 'zehnyar_cloud_cfg_v1';
+
+    const TAG_META = {
+      thought: { label: '💭 درگیری فکری', cls: 'tag-thought' },
+      mood: { label: '🌧️ حال و هوا / روانی', cls: 'tag-mood' },
+      problem: { label: '🧩 مشکلی که باید حل شه', cls: 'tag-problem' },
+      goal: { label: '🎯 چیزی که روش کار می‌کنم', cls: 'tag-goal' },
+      idea: { label: '💡 ایده و یادداشت', cls: 'tag-idea' }
+    };
+
+    const SUPABASE_SQL_SNIPPET = `create table if not exists public.user_vault (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  payload jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.user_vault enable row level security;
+
+create policy "Only owner can read/write own vault"
+  on public.user_vault
+  for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);`;
+
+    const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    function toFa(val) {
+      return String(val).replace(/\d/g, d => FA_DIGITS[Number(d)]);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function makeId() {
+      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function nowFaLabel() {
+      try {
+        return new Date().toLocaleDateString('fa-IR', {
+          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+      } catch (e) {
+        return 'الان';
+      }
+    }
+
+    /* =====================================================================
+       ۲. موتور رمزنگاری واقعی سمت کلاینت (Web Crypto: PBKDF2 + AES-256-GCM)
+       ===================================================================== */
+    function bufToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
+    }
+
+    function base64ToBuf(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    async function deriveAesKey(passphrase, saltBytes) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(passphrase),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptJsonPayload(dataObj, passphrase) {
+      const enc = new TextEncoder();
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveAesKey(passphrase, salt);
+      const plainBytes = enc.encode(JSON.stringify(dataObj));
+      const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plainBytes);
+      return {
+        encrypted: true,
+        alg: 'AES-256-GCM',
+        kdf: 'PBKDF2-SHA256-100k',
+        salt: bufToBase64(salt),
+        iv: bufToBase64(iv),
+        ct: bufToBase64(cipherBuf)
+      };
+    }
+
+    async function decryptJsonPayload(envelope, passphrase) {
+      const salt = base64ToBuf(envelope.salt);
+      const iv = base64ToBuf(envelope.iv);
+      const ct = base64ToBuf(envelope.ct);
+      const key = await deriveAesKey(passphrase, salt);
+      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    /* =====================================================================
+       ۳. وضعیت برنامه (State) + نمونه‌های اولیه قابل ویرایش
+       ===================================================================== */
+    function createInitialData() {
+      return {
+        version: 1,
+        updatedAt: Date.now(),
+        theme: 'light',
+        activeTab: 'mind',
+        mindView: 'deck',
+        mindStatusFilter: 'active',
+        todoFilter: 'active',
+        mindCards: [
+          {
+            id: makeId(),
+            title: 'تعادل بین کار و استراحت ذهنی',
+            body: 'این روزها حس می‌کنم مغزم همیشه روشنه و حتی موقع استراحت دارم به کارهای مونده فکر می‌کنم. می‌خوام یه روتین آروم برای آخر شب‌ها پیدا کنم.',
+            tag: 'mood',
+            resolved: false,
+            createdAt: 'امروز',
+            notes: [
+              { id: makeId(), text: 'تست کنم نیم ساعت قبل خواب گوشی رو بذارم کنار.', at: 'امروز' }
+            ]
+          },
+          {
+            id: makeId(),
+            title: 'شفاف کردن مسیر پروژه جدید',
+            body: 'هنوز دقیق نمی‌دونم اولویت اولم تو ماه آینده چیه؛ باید بشینم دو سه تا گزینه‌ی اصلی رو روی کاغذ سبک‌سنگین کنم.',
+            tag: 'thought',
+            resolved: false,
+            createdAt: 'دیروز',
+            notes: []
+          },
+          {
+            id: makeId(),
+            title: 'یادگیری عمیق‌تر امنیت وب و سرور',
+            body: 'دوست دارم بدونم داده‌های شخصیم دقیقاً چطور رمزنگاری و سینک می‌شن تا هم اپ خودم امن باشه هم تجربه‌م بره بالا.',
+            tag: 'goal',
+            resolved: false,
+            createdAt: '۲ روز پیش',
+            notes: []
+          }
+        ],
+        todos: [
+          {
+            id: makeId(),
+            title: 'ساخت پروژه رایگان Supabase برای سینک ذهن‌یار',
+            desc: '۱. ساخت پروژه در supabase.com\n۲. اجرای کد SQL از بخش «بکاپ و SQL» برای فعال شدن قفل RLS\n۳. وارد کردن URL و Anon Key داخل تنظیمات اپ',
+            important: true,
+            done: false,
+            expanded: true,
+            fromMindTitle: 'یادگیری عمیق‌تر امنیت وب و سرور',
+            createdAt: 'امروز'
+          },
+          {
+            id: makeId(),
+            title: 'پیاده‌روی ۲۰ دقیقه‌ای بدون هدفون',
+            desc: 'فقط برای خالی کردن ذهن و فاصله گرفتن از صفحه نمایش.',
+            important: false,
+            done: false,
+            expanded: false,
+            fromMindTitle: '',
+            createdAt: 'امروز'
+          }
+        ]
+      };
+    }
+
+    let state = createInitialData();
+    let activePassphrase = null; // فقط در رم نگهداری می‌شود، هرگز به سرور نمی‌رود
+    let cloudCfg = { url: '', anonKey: '', accessToken: '', refreshToken: '', userId: '', email: '' };
+
+    // وضعیت‌های رابط کاربری
+    let deckIndex = 0;
+    let deckPlaying = true;
+    let deckHovered = false;
+    let deckElapsedMs = 0;
+    const DECK_INTERVAL_MS = 5500;
+    let deckTicker = null;
+    let deckAnimDir = null;
+    let deckPrevCardId = null;
+
+    let editingMindId = null;
+    let viewingMindId = null;
+    let editingTodoId = null;
+    let newTodoImportant = false;
+    let toastTimer = null;
+    let undoCallback = null;
+    let syncDebounceTimer = null;
+
+    /* =====================================================================
+       ۴. ذخیره‌سازی محلی امن + همگام‌سازی با Supabase (REST + Auth)
+       ===================================================================== */
+    function loadCloudConfig() {
+      try {
+        const raw = localStorage.getItem(CLOUD_CFG_KEY);
+        if (raw) cloudCfg = { ...cloudCfg, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveCloudConfig() {
+      try {
+        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+      } catch (e) {}
+    }
+
+    async function persistState(triggerCloud = true) {
+      state.updatedAt = Date.now();
+      try {
+        if (activePassphrase && window.crypto && crypto.subtle) {
+          const encPayload = await encryptJsonPayload(state, activePassphrase);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(encPayload));
+          localStorage.setItem(VAULT_META_KEY, JSON.stringify({ e2ee: true }));
+        } else {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          localStorage.setItem(VAULT_META_KEY, JSON.stringify({ e2ee: false }));
+        }
+      } catch (e) {}
+
+      if (triggerCloud && cloudCfg.url && cloudCfg.anonKey && cloudCfg.accessToken && cloudCfg.userId) {
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = setTimeout(() => {
+          pushToSupabase(true);
+        }, 1200);
+      }
+    }
+
+    function loadInitialState() {
+      loadCloudConfig();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          persistState(false);
+          return false; // locked = false
+        }
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.encrypted === true && parsed.ct) {
+          return true; // نیاز به باز کردن قفل با Passphrase
+        }
+        if (parsed && typeof parsed === 'object') {
+          state = { ...createInitialData(), ...parsed };
+        }
+      } catch (e) {
+        state = createInitialData();
+      }
+      return false;
+    }
+
+    async function supabaseAuthRequest(endpoint, bodyObj) {
+      const base = cloudCfg.url.replace(/\/+$/, '');
+      const res = await fetch(`${base}/auth/v1/${endpoint}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': cloudCfg.anonKey
+        },
+        body: JSON.stringify(bodyObj)
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(json.error_description || json.msg || json.message || 'خطا در احراز هویت');
+      }
+      return json;
+    }
+
+    async function refreshSupabaseSession() {
+      if (!cloudCfg.url || !cloudCfg.anonKey || !cloudCfg.refreshToken) return false;
+      try {
+        const data = await supabaseAuthRequest('token?grant_type=refresh_token', {
+          refresh_token: cloudCfg.refreshToken
+        });
+        if (data && data.access_token) {
+          cloudCfg.accessToken = data.access_token;
+          if (data.refresh_token) cloudCfg.refreshToken = data.refresh_token;
+          saveCloudConfig();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function pushToSupabase(silent = false, retried = false) {
+      if (!cloudCfg.url || !cloudCfg.anonKey || !cloudCfg.accessToken || !cloudCfg.userId) return;
+      try {
+        const payloadToStore = (activePassphrase && window.crypto && crypto.subtle)
+          ? await encryptJsonPayload(state, activePassphrase)
+          : state;
+
+        const base = cloudCfg.url.replace(/\/+$/, '');
+        const res = await fetch(`${base}/rest/v1/user_vault?on_conflict=user_id`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': cloudCfg.anonKey,
+            'Authorization': `Bearer ${cloudCfg.accessToken}`,
+            'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({
+            user_id: cloudCfg.userId,
+            payload: payloadToStore,
+            updated_at: new Date().toISOString()
+          })
+        });
+        if (res.status === 401 && !retried && await refreshSupabaseSession()) {
+          return pushToSupabase(silent, true);
+        }
+        if (!res.ok) throw new Error('خطا در ذخیره ابری');
+        updateSyncIndicator();
+        if (!silent) showToast('داده‌ها با موفقیت روی سرور شخصی سینک شد ☁️');
+      } catch (err) {
+        if (!silent) showToast('سرور پاسخ نداد؛ اینترنت یا حالت Pause پروژه در Supabase رو چک کن.');
+      }
+    }
+
+    async function pullFromSupabase(retried = false) {
+      if (!cloudCfg.url || !cloudCfg.anonKey || !cloudCfg.accessToken || !cloudCfg.userId) return;
+      try {
+        const base = cloudCfg.url.replace(/\/+$/, '');
+        const res = await fetch(`${base}/rest/v1/user_vault?user_id=eq.${encodeURIComponent(cloudCfg.userId)}&select=payload`, {
+          headers: {
+            'apikey': cloudCfg.anonKey,
+            'Authorization': `Bearer ${cloudCfg.accessToken}`
+          }
+        });
+        if (res.status === 401 && !retried && await refreshSupabaseSession()) {
+          return pullFromSupabase(true);
+        }
+        if (!res.ok) throw new Error('خطا در دریافت از سرور');
+        const rows = await res.json();
+        if (!Array.isArray(rows) || !rows.length || !rows[0].payload) {
+          await pushToSupabase(true);
+          return;
+        }
+        let remoteData = rows[0].payload;
+        if (remoteData.encrypted === true && remoteData.ct) {
+          if (!activePassphrase) {
+            showToast('دیتای روی سرور رمزنگاری شده؛ اول رمز E2EE خودت رو وارد کن 🔐');
+            return;
+          }
+          remoteData = await decryptJsonPayload(remoteData, activePassphrase);
+        }
+        if (remoteData && (remoteData.updatedAt || 0) > (state.updatedAt || 0)) {
+          state = { ...createInitialData(), ...remoteData };
+          await persistState(false);
+          renderAll();
+          showToast('آخرین نسخه از سرور دریافت و به‌روز شد ☁️');
+        } else {
+          await pushToSupabase(false);
+        }
+      } catch (err) {
+        showToast('نتونستم از سرور بخونم (ممکنه رمز E2EE متفاوت باشه یا اینترنت قطع باشه).');
+      }
+    }
+
+    /* =====================================================================
+       ۵. رندر رابط کاربری (دک شناور، لیست دغدغه‌ها، To-Do List)
+       ===================================================================== */
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeToggleBtn').textContent = isDark ? '☀️' : '🌙';
+      const meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', isDark ? '#0D1513' : '#2E7D63');
+    }
+
+    function updateSyncIndicator() {
+      const dot = document.getElementById('syncStatusDot');
+      const txt = document.getElementById('syncStatusText');
+      const e2eeBadge = document.getElementById('e2eeLockBadge');
+      const lockBtn = document.getElementById('quickLockBtn');
+      const isCloud = !!(cloudCfg.url && cloudCfg.accessToken && cloudCfg.userId);
+
+      dot.classList.toggle('online', isCloud);
+      txt.textContent = isCloud ? 'ابری' : 'محلی';
+      e2eeBadge.classList.toggle('hidden', !activePassphrase);
+      lockBtn.classList.toggle('hidden', !activePassphrase);
+
+      const outBox = document.getElementById('sbAuthLoggedOutBox');
+      const inBox = document.getElementById('sbAuthLoggedInBox');
+      const infoEl = document.getElementById('sbLoggedUserInfo');
+      if (outBox && inBox) {
+        outBox.classList.toggle('hidden', isCloud);
+        inBox.classList.toggle('hidden', !isCloud);
+        if (isCloud && infoEl) {
+          infoEl.textContent = `متصل با ایمیل: ${cloudCfg.email || 'اکانت شخصی'} — قفل RLS فعال ✓`;
+        }
+      }
+    }
+
+    function getFilteredMindCards() {
+      const wantResolved = state.mindStatusFilter === 'resolved';
+      return (state.mindCards || []).filter(c => !!c.resolved === wantResolved);
+    }
+
+    function advanceDeck(step) {
+      const cards = getFilteredMindCards();
+      if (cards.length <= 1) return;
+      const prevCard = cards[deckIndex];
+      deckPrevCardId = prevCard ? prevCard.id : null;
+      deckAnimDir = step >= 0 ? 'next' : 'prev';
+      deckElapsedMs = 0;
+      deckIndex = (deckIndex + step + cards.length) % cards.length;
+      renderMindDeck();
+    }
+
+    function syncPerimeterSvgGeometry() {
+      const frontCard = document.querySelector('.mind-float-card[data-pos="0"]');
+      if (!frontCard) return;
+      const svg = frontCard.querySelector('.deck-border-svg');
+      if (!svg) return;
+      const w = frontCard.offsetWidth;
+      const h = frontCard.offsetHeight;
+      if (w <= 0 || h <= 0) return;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.querySelectorAll('rect').forEach(r => {
+        r.setAttribute('x', '1.75');
+        r.setAttribute('y', '1.75');
+        r.setAttribute('width', String(Math.max(0, w - 3.5)));
+        r.setAttribute('height', String(Math.max(0, h - 3.5)));
+        r.setAttribute('rx', '22.5');
+        r.setAttribute('ry', '22.5');
+      });
+    }
+
+    function startDeckTicker() {
+      if (deckTicker) clearInterval(deckTicker);
+      deckTicker = setInterval(() => {
+        if (state.activeTab !== 'mind' || state.mindView !== 'deck') return;
+        const cards = getFilteredMindCards();
+        if (cards.length <= 1 || !deckPlaying || deckHovered) return;
+
+        deckElapsedMs += 80;
+        const pct = Math.min(100, (deckElapsedMs / DECK_INTERVAL_MS) * 100);
+        const progRect = document.querySelector('.mind-float-card[data-pos="0"] .deck-border-progress');
+        if (progRect) progRect.style.strokeDashoffset = String(Math.max(0, 100 - pct));
+
+        if (deckElapsedMs >= DECK_INTERVAL_MS) {
+          advanceDeck(1);
+        }
+      }, 80);
+    }
+
+    function renderMindDeck() {
+      const stage = document.getElementById('deckStage');
+      const navBar = document.getElementById('deckNavBar');
+      const dotsEl = document.getElementById('deckDots');
+      const counterEl = document.getElementById('deckCounter');
+      const playBtn = document.getElementById('deckPlayPauseBtn');
+
+      const cards = getFilteredMindCards();
+      if (!cards.length) {
+        navBar.classList.add('hidden');
+        stage.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">${state.mindStatusFilter === 'resolved' ? '🌱' : '🫧'}</div>
+            <p>${state.mindStatusFilter === 'resolved'
+              ? 'هنوز دغدغه‌ای به بخش حل‌شده‌ها منتقل نشده.'
+              : 'الان ذهنت خلوته! هر وقت چیزی فکرت رو درگیر کرد، روی «+ دغدغه جدید» بزن تا اینجا آروم جلوی چشمت شناور بمونه.'}</p>
+            ${state.mindStatusFilter === 'active' ? '<button type="button" class="btn-primary" id="emptyNewMindBtn">+ اولین دغدغه</button>' : ''}
+          </div>
+        `;
+        const b = document.getElementById('emptyNewMindBtn');
+        if (b) b.addEventListener('click', () => openMindEditor(null));
+        return;
+      }
+
+      navBar.classList.remove('hidden');
+      if (deckIndex >= cards.length) deckIndex = 0;
+      if (deckIndex < 0) deckIndex = cards.length - 1;
+
+      playBtn.textContent = deckPlaying ? '⏸' : '▶';
+      playBtn.classList.toggle('playing', deckPlaying);
+      counterEl.textContent = `${toFa(deckIndex + 1)} / ${toFa(cards.length)}`;
+
+      dotsEl.innerHTML = cards.map((_, i) =>
+        `<button type="button" class="deck-dot ${i === deckIndex ? 'active' : ''}" data-jump-dot="${i}" aria-label="کارت ${toFa(i + 1)}"></button>`
+      ).join('');
+
+      const animDirNow = deckAnimDir;
+      const prevIdNow = deckPrevCardId;
+      deckAnimDir = null;
+      deckPrevCardId = null;
+
+      stage.innerHTML = cards.map((card, i) => {
+        const rel = (i - deckIndex + cards.length) % cards.length;
+        const pos = rel <= 2 ? String(rel) : 'hidden';
+        const meta = TAG_META[card.tag] || TAG_META.thought;
+        const notesCount = Array.isArray(card.notes) ? card.notes.length : 0;
+        const gradId = `deckGrad_${i}`;
+        const pctOffset = pos === '0' ? Math.max(0, 100 - Math.round((deckElapsedMs / DECK_INTERVAL_MS) * 100)) : 100;
+
+        let animCls = '';
+        if (pos === '0' && animDirNow) {
+          animCls = animDirNow === 'prev' ? 'anim-rise-prev' : 'anim-rise-next';
+        } else if (prevIdNow && card.id === prevIdNow && animDirNow && cards.length > 1) {
+          animCls = 'anim-tuck-under';
+        }
+
+        return `
+          <article class="mind-float-card ${animCls} ${(!deckPlaying || deckHovered) ? 'is-paused' : ''}" data-pos="${pos}" data-mind-id="${card.id}">
+            ${pos === '0' ? `
+              <svg class="deck-border-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--sage)" />
+                    <stop offset="55%" stop-color="#34D399" />
+                    <stop offset="100%" stop-color="var(--amber)" />
+                  </linearGradient>
+                </defs>
+                <rect class="deck-border-track" x="1.75" y="1.75" width="98%" height="98%" rx="22.5" ry="22.5"></rect>
+                <rect class="deck-border-progress" x="1.75" y="1.75" width="98%" height="98%" rx="22.5" ry="22.5" pathLength="100" stroke="url(#${gradId})" style="stroke-dashoffset:${pctOffset};"></rect>
+              </svg>
+            ` : ''}
+            <div>
+              <div class="mind-card-top">
+                <span class="tag-pill ${meta.cls}">${meta.label}</span>
+                <span class="card-date-meta">${escapeHtml(card.createdAt || '')}</span>
+              </div>
+              <h3 class="mind-card-title">${escapeHtml(card.title)}</h3>
+              <p class="mind-card-body">${escapeHtml(card.body || 'برای نوشتن جزئیات بیشتر یا ثبت پیگیری، کارت رو باز کن.')}</p>
+            </div>
+            <div class="mind-card-footer">
+              <span class="notes-count-chip">🪜 ${toFa(notesCount)} پیگیری</span>
+              <div class="card-footer-btns">
+                <button type="button" class="chip-action-btn amber" data-card-action="spawn-todo">⚡ به To-Do</button>
+                <button type="button" class="chip-action-btn" data-card-action="open-detail">باز کردن</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      requestAnimationFrame(syncPerimeterSvgGeometry);
+    }
+
+    function renderMindList() {
+      const container = document.getElementById('mindListContainer');
+      const cards = getFilteredMindCards();
+      if (!cards.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📑</div>
+            <p>در این بخش کارتی وجود نداره.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cards.map(card => {
+        const meta = TAG_META[card.tag] || TAG_META.thought;
+        const notesCount = Array.isArray(card.notes) ? card.notes.length : 0;
+        return `
+          <article class="mind-list-card ${card.resolved ? 'is-resolved' : ''}" data-open-mind-list="${card.id}">
+            <div class="mind-card-top" style="margin-bottom:4px;">
+              <span class="tag-pill ${meta.cls}">${meta.label}</span>
+              <span class="card-date-meta">${escapeHtml(card.createdAt || '')} • ${toFa(notesCount)} پیگیری</span>
+            </div>
+            <h3>${escapeHtml(card.title)}</h3>
+            <p>${escapeHtml(card.body || 'بدون شرح اضافی')}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderMindSection() {
+      const activeCount = (state.mindCards || []).filter(c => !c.resolved).length;
+      document.getElementById('mindNavCount').textContent = toFa(activeCount);
+
+      document.querySelectorAll('[data-mind-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mindView === state.mindView);
+      });
+      document.querySelectorAll('[data-mind-status]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mindStatus === state.mindStatusFilter);
+      });
+
+      const isDeck = state.mindView === 'deck';
+      document.getElementById('mindDeckSection').classList.toggle('hidden', !isDeck);
+      document.getElementById('mindListSection').classList.toggle('hidden', isDeck);
+
+      if (isDeck) renderMindDeck();
+      else renderMindList();
+    }
+
+    function renderTodos() {
+      const allTodos = state.todos || [];
+      const activeTodos = allTodos.filter(t => !t.done);
+      document.getElementById('todoNavCount').textContent = toFa(activeTodos.length);
+      document.getElementById('todoSummaryText').textContent = `${toFa(activeTodos.length)} کار در جریان`;
+
+      document.querySelectorAll('[data-todo-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.todoFilter === state.todoFilter);
+      });
+
+      const filtered = allTodos.filter(t => {
+        if (state.todoFilter === 'active') return !t.done;
+        if (state.todoFilter === 'important') return !t.done && !!t.important;
+        if (state.todoFilter === 'done') return !!t.done;
+        return true;
+      });
+
+      const container = document.getElementById('todoListContainer');
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🌿</div>
+            <p>در این فیلد کاری نیست؛ هر وقت کار جدیدی داشتی بالا بنویس.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(todo => {
+        const hasDesc = !!(todo.desc && todo.desc.trim());
+        return `
+          <article class="todo-card ${todo.important ? 'is-important' : ''} ${todo.done ? 'is-done' : ''}" data-todo-id="${todo.id}">
+            <div class="todo-top">
+              <div class="todo-main">
+                <button type="button" class="todo-check" data-todo-action="toggle-done" aria-label="تیک انجام شد">✓</button>
+                <div class="todo-title-wrap">
+                  <div class="todo-title"><span class="todo-title-text">${escapeHtml(todo.title)}</span></div>
+                  <div class="todo-badges">
+                    ${todo.important && !todo.done ? '<span class="mini-badge imp">🔥 مهم</span>' : ''}
+                    ${todo.fromMindTitle ? `<span class="mini-badge linked">💭 از: ${escapeHtml(todo.fromMindTitle)}</span>` : ''}
+                    ${hasDesc ? `<button type="button" class="mini-badge" data-todo-action="toggle-desc">${todo.expanded ? '▲ بستن شرح' : '📝 مشاهده شرح کار'}</button>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="todo-actions">
+                <button type="button" class="mini-icon-btn" data-todo-action="toggle-imp" title="تغییر اهمیت">🔥</button>
+                <button type="button" class="mini-icon-btn" data-todo-action="edit" title="ویرایش">✏️</button>
+                <button type="button" class="mini-icon-btn danger" data-todo-action="delete" title="حذف">🗑️</button>
+              </div>
+            </div>
+            ${hasDesc && todo.expanded ? `<div class="todo-desc-box">${escapeHtml(todo.desc)}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderTabs() {
+      const isMind = state.activeTab !== 'todo';
+      document.getElementById('tabMind').classList.toggle('hidden', !isMind);
+      document.getElementById('tabTodo').classList.toggle('hidden', isMind);
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === (isMind ? 'mind' : 'todo'));
+      });
+    }
+
+    function renderAll() {
+      applyTheme();
+      updateSyncIndicator();
+      renderTabs();
+      renderMindSection();
+      renderTodos();
+    }
+
+    /* =====================================================================
+       ۶. مودال‌ها و اعلان‌ها
+       ===================================================================== */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function showToast(message, onUndo = null) {
+      const wrap = document.getElementById('toastWrap');
+      document.getElementById('toastText').textContent = message;
+      undoCallback = onUndo;
+      document.getElementById('toastUndoBtn').classList.toggle('hidden', !onUndo);
+      wrap.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        wrap.classList.remove('show');
+        undoCallback = null;
+      }, onUndo ? 4500 : 2800);
+    }
+
+    function openMindEditor(mindId) {
+      editingMindId = mindId;
+      const titleEl = document.getElementById('mindEditorTitle');
+      const titleInp = document.getElementById('mindTitleInput');
+      const tagSel = document.getElementById('mindTagSelect');
+      const bodyInp = document.getElementById('mindBodyInput');
+
+      if (mindId) {
+        const card = state.mindCards.find(c => c.id === mindId);
+        if (!card) return;
+        titleEl.textContent = 'ویرایش کارت دغدغه';
+        titleInp.value = card.title;
+        tagSel.value = card.tag || 'thought';
+        bodyInp.value = card.body || '';
+      } else {
+        titleEl.textContent = 'ثبت دغدغه جدید';
+        titleInp.value = '';
+        tagSel.value = 'thought';
+        bodyInp.value = '';
+      }
+      openModal('mindEditorModal');
+      setTimeout(() => titleInp.focus(), 80);
+    }
+
+    function openMindDetail(mindId) {
+      const card = state.mindCards.find(c => c.id === mindId);
+      if (!card) return;
+      viewingMindId = mindId;
+
+      const meta = TAG_META[card.tag] || TAG_META.thought;
+      const tagEl = document.getElementById('detailMindTag');
+      tagEl.className = `tag-pill ${meta.cls}`;
+      tagEl.textContent = meta.label;
+
+      document.getElementById('detailMindTitle').textContent = card.title;
+      document.getElementById('detailMindBody').textContent = card.body || 'توضیحی ثبت نشده؛ از دکمه ویرایش می‌تونی اضافه‌اش کنی.';
+      document.getElementById('toggleResolveMindBtn').textContent = card.resolved ? '↩️ برگردون به فعال‌ها' : '✓ حل شد / آرشیو';
+
+      const notes = Array.isArray(card.notes) ? card.notes : [];
+      const tl = document.getElementById('detailTimelineList');
+      if (!notes.length) {
+        tl.innerHTML = `<div style="font-size:12px; color:var(--text-light); padding:6px 0;">هنوز یادداشت پیگیری ثبت نشده؛ هر وقت فکر جدیدی به ذهنت رسید زیرش بنویس.</div>`;
+      } else {
+        tl.innerHTML = notes.map(n => `
+          <div class="timeline-item">
+            <div class="timeline-item-meta">${escapeHtml(n.at || '')}</div>
+            <div class="timeline-item-text">${escapeHtml(n.text)}</div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('newMindNoteInput').value = '';
+      openModal('mindDetailModal');
+    }
+
+    function spawnTodoFromMind(card) {
+      if (!card) return;
+      const newTask = {
+        id: makeId(),
+        title: `اقدام برای: ${card.title}`,
+        desc: card.body ? `مربوط به دغدغه «${card.title}»:\n${card.body}` : '',
+        important: true,
+        done: false,
+        expanded: true,
+        fromMindTitle: card.title,
+        createdAt: nowFaLabel()
+      };
+      state.todos.unshift(newTask);
+      persistState();
+      renderTodos();
+      showToast(`به «کارهای من» اضافه شد ⚡`);
+    }
+
+    function openTodoEdit(todoId) {
+      const todo = state.todos.find(t => t.id === todoId);
+      if (!todo) return;
+      editingTodoId = todoId;
+      document.getElementById('editTodoTitle').value = todo.title;
+      document.getElementById('editTodoDesc').value = todo.desc || '';
+      openModal('todoEditModal');
+    }
+
+    /* =====================================================================
+       ۷. اتصال رویدادها (Event Listeners)
+       ===================================================================== */
+    function bindEvents() {
+      document.getElementById('supabaseSqlCode').textContent = SUPABASE_SQL_SNIPPET;
+
+      // تغییر تم
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        persistState();
+        applyTheme();
+      });
+
+      // ناوبری پایین
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          persistState(false);
+          renderTabs();
+          if (state.activeTab === 'mind') renderMindSection();
+        });
+      });
+
+      // سوییچ نمای دک / لیست و فعال / حل‌شده
+      document.querySelectorAll('[data-mind-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mindView = btn.dataset.mindView;
+          deckElapsedMs = 0;
+          persistState(false);
+          renderMindSection();
+        });
+      });
+
+      document.querySelectorAll('[data-mind-status]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mindStatusFilter = btn.dataset.mindStatus;
+          deckIndex = 0;
+          deckElapsedMs = 0;
+          persistState(false);
+          renderMindSection();
+        });
+      });
+
+      // کنترل‌های دک شناور + لمس و سوایپ
+      const deckStage = document.getElementById('deckStage');
+      let touchStartX = 0;
+
+      deckStage.addEventListener('pointerenter', () => { deckHovered = true; });
+      deckStage.addEventListener('pointerleave', () => { deckHovered = false; });
+      deckStage.addEventListener('touchstart', e => {
+        deckHovered = true;
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      deckStage.addEventListener('touchend', e => {
+        deckHovered = false;
+        if (e.changedTouches && e.changedTouches[0]) {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 45) {
+            advanceDeck(dx > 0 ? -1 : 1);
+          }
+        }
+      });
+
+      deckStage.addEventListener('click', e => {
+        const cardEl = e.target.closest('.mind-float-card[data-pos="0"]');
+        if (!cardEl) return;
+        const card = state.mindCards.find(c => c.id === cardEl.dataset.mindId);
+        if (!card) return;
+        const btn = e.target.closest('[data-card-action]');
+        if (btn && btn.dataset.cardAction === 'spawn-todo') {
+          spawnTodoFromMind(card);
+        } else {
+          openMindDetail(card.id);
+        }
+      });
+
+      document.getElementById('deckPrevBtn').addEventListener('click', () => advanceDeck(-1));
+      document.getElementById('deckNextBtn').addEventListener('click', () => advanceDeck(1));
+
+      document.getElementById('deckPlayPauseBtn').addEventListener('click', () => {
+        deckPlaying = !deckPlaying;
+        const playBtn = document.getElementById('deckPlayPauseBtn');
+        if (playBtn) {
+          playBtn.textContent = deckPlaying ? '⏸' : '▶';
+          playBtn.classList.toggle('playing', deckPlaying);
+        }
+        const frontCard = document.querySelector('.mind-float-card[data-pos="0"]');
+        if (frontCard) frontCard.classList.toggle('is-paused', !deckPlaying);
+      });
+
+      window.addEventListener('resize', syncPerimeterSvgGeometry);
+
+      document.getElementById('deckDots').addEventListener('click', e => {
+        const dot = e.target.closest('[data-jump-dot]');
+        if (!dot) return;
+        deckElapsedMs = 0;
+        deckIndex = Number(dot.dataset.jumpDot);
+        renderMindDeck();
+      });
+
+      // کلیک روی کارت‌های نمای لیستی
+      document.getElementById('mindListContainer').addEventListener('click', e => {
+        const cardEl = e.target.closest('[data-open-mind-list]');
+        if (!cardEl) return;
+        openMindDetail(cardEl.dataset.openMindList);
+      });
+
+      // افزودن / ذخیره دغدغه
+      document.getElementById('openNewMindBtn').addEventListener('click', () => openMindEditor(null));
+      document.getElementById('saveMindBtn').addEventListener('click', () => {
+        const title = document.getElementById('mindTitleInput').value.trim();
+        const tag = document.getElementById('mindTagSelect').value;
+        const body = document.getElementById('mindBodyInput').value.trim();
+        if (!title) {
+          showToast('یک عنوان کوتاه برای دغدغه بنویس.');
+          return;
+        }
+        if (editingMindId) {
+          const card = state.mindCards.find(c => c.id === editingMindId);
+          if (card) {
+            card.title = title;
+            card.tag = tag;
+            card.body = body;
+          }
+          showToast('تغییرات کارت ذخیره شد ✓');
+        } else {
+          state.mindCards.unshift({
+            id: makeId(),
+            title,
+            body,
+            tag,
+            resolved: false,
+            createdAt: nowFaLabel(),
+            notes: []
+          });
+          state.mindStatusFilter = 'active';
+          deckIndex = 0;
+          deckElapsedMs = 0;
+          showToast('کارت جدید به ذهنِ من اضافه شد 🌿');
+        }
+        persistState();
+        closeModal('mindEditorModal');
+        renderMindSection();
+      });
+
+      // اکشن‌های مودال جزئیات دغدغه
+      document.getElementById('detailEditMindBtn').addEventListener('click', () => {
+        const id = viewingMindId;
+        closeModal('mindDetailModal');
+        openMindEditor(id);
+      });
+
+      document.getElementById('detailDeleteMindBtn').addEventListener('click', () => {
+        const idx = state.mindCards.findIndex(c => c.id === viewingMindId);
+        if (idx === -1) return;
+        const removed = state.mindCards.splice(idx, 1)[0];
+        closeModal('mindDetailModal');
+        persistState();
+        renderMindSection();
+        showToast(`«${removed.title}» حذف شد`, () => {
+          state.mindCards.splice(idx, 0, removed);
+          persistState();
+          renderMindSection();
+        });
+      });
+
+      document.getElementById('addMindNoteBtn').addEventListener('click', () => {
+        const inp = document.getElementById('newMindNoteInput');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        const card = state.mindCards.find(c => c.id === viewingMindId);
+        if (!card) return;
+        if (!Array.isArray(card.notes)) card.notes = [];
+        card.notes.unshift({ id: makeId(), text: txt, at: nowFaLabel() });
+        persistState();
+        openMindDetail(card.id);
+        renderMindSection();
+      });
+
+      document.getElementById('newMindNoteInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('addMindNoteBtn').click();
+        }
+      });
+
+      document.getElementById('spawnTodoFromMindBtn').addEventListener('click', () => {
+        const card = state.mindCards.find(c => c.id === viewingMindId);
+        if (!card) return;
+        spawnTodoFromMind(card);
+        closeModal('mindDetailModal');
+      });
+
+      document.getElementById('toggleResolveMindBtn').addEventListener('click', () => {
+        const card = state.mindCards.find(c => c.id === viewingMindId);
+        if (!card) return;
+        card.resolved = !card.resolved;
+        deckIndex = 0;
+        deckElapsedMs = 0;
+        persistState();
+        closeModal('mindDetailModal');
+        renderMindSection();
+        showToast(card.resolved ? 'آفرین! به حل‌شده‌ها منتقل شد 🌱' : 'به دغدغه‌های فعال برگشت');
+      });
+
+      // بخش کارهای من (To-Do List)
+      const descBox = document.getElementById('newTodoDescInput');
+      const descToggleBtn = document.getElementById('toggleNewTodoDescBtn');
+      const impToggleBtn = document.getElementById('toggleNewTodoImpBtn');
+
+      descToggleBtn.addEventListener('click', () => {
+        const isOpen = !descBox.classList.contains('hidden');
+        descBox.classList.toggle('hidden', isOpen);
+        descToggleBtn.classList.toggle('active', !isOpen);
+        if (!isOpen) descBox.focus();
+      });
+
+      impToggleBtn.addEventListener('click', () => {
+        newTodoImportant = !newTodoImportant;
+        impToggleBtn.classList.toggle('active', newTodoImportant);
+      });
+
+      function submitNewTodo() {
+        const titleInp = document.getElementById('newTodoTitleInput');
+        const title = titleInp.value.trim();
+        if (!title) {
+          showToast('عنوان کار را بنویس.');
+          titleInp.focus();
+          return;
+        }
+        const desc = descBox.value.trim();
+        state.todos.unshift({
+          id: makeId(),
+          title,
+          desc,
+          important: newTodoImportant,
+          done: false,
+          expanded: !!desc,
+          fromMindTitle: '',
+          createdAt: nowFaLabel()
+        });
+        titleInp.value = '';
+        descBox.value = '';
+        descBox.classList.add('hidden');
+        descToggleBtn.classList.remove('active');
+        newTodoImportant = false;
+        impToggleBtn.classList.remove('active');
+        persistState();
+        renderTodos();
+        showToast('کار جدید اضافه شد ✅');
+      }
+
+      document.getElementById('addTodoBtn').addEventListener('click', submitNewTodo);
+      document.getElementById('newTodoTitleInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitNewTodo();
+        }
+      });
+
+      document.getElementById('todoFilterPills').addEventListener('click', e => {
+        const pill = e.target.closest('[data-todo-filter]');
+        if (!pill) return;
+        state.todoFilter = pill.dataset.todoFilter;
+        persistState(false);
+        renderTodos();
+      });
+
+      document.getElementById('todoListContainer').addEventListener('click', e => {
+        const card = e.target.closest('.todo-card');
+        if (!card) return;
+        const btn = e.target.closest('[data-todo-action]');
+        if (!btn) return;
+        const idx = state.todos.findIndex(t => t.id === card.dataset.todoId);
+        if (idx === -1) return;
+        const todo = state.todos[idx];
+        const act = btn.dataset.todoAction;
+
+        if (act === 'toggle-done') {
+          const nextDone = !todo.done;
+          todo.done = nextDone;
+          persistState();
+
+          const activeCount = state.todos.filter(t => !t.done).length;
+          document.getElementById('todoNavCount').textContent = toFa(activeCount);
+          document.getElementById('todoSummaryText').textContent = `${toFa(activeCount)} کار در جریان`;
+
+          card.classList.toggle('is-done', nextDone);
+          const willFilterOut =
+            (nextDone && (state.todoFilter === 'active' || state.todoFilter === 'important')) ||
+            (!nextDone && state.todoFilter === 'done');
+
+          if (willFilterOut) {
+            setTimeout(() => card.classList.add('is-leaving'), 620);
+            setTimeout(() => renderTodos(), 880);
+          } else {
+            setTimeout(() => renderTodos(), 460);
+          }
+        } else if (act === 'toggle-imp') {
+          todo.important = !todo.important;
+          persistState();
+          renderTodos();
+        } else if (act === 'toggle-desc') {
+          todo.expanded = !todo.expanded;
+          persistState(false);
+          renderTodos();
+        } else if (act === 'edit') {
+          openTodoEdit(todo.id);
+        } else if (act === 'delete') {
+          const removed = state.todos.splice(idx, 1)[0];
+          persistState();
+          renderTodos();
+          showToast(`«${removed.title}» حذف شد`, () => {
+            state.todos.splice(idx, 0, removed);
+            persistState();
+            renderTodos();
+          });
+        }
+      });
+
+      document.getElementById('saveTodoEditBtn').addEventListener('click', () => {
+        const todo = state.todos.find(t => t.id === editingTodoId);
+        if (!todo) return;
+        const title = document.getElementById('editTodoTitle').value.trim();
+        if (!title) {
+          showToast('عنوان کار نمی‌تونه خالی باشه.');
+          return;
+        }
+        todo.title = title;
+        todo.desc = document.getElementById('editTodoDesc').value.trim();
+        if (todo.desc) todo.expanded = true;
+        persistState();
+        closeModal('todoEditModal');
+        renderTodos();
+        showToast('کار ویرایش شد ✓');
+      });
+
+      // مودال امنیت، E2EE و Supabase
+      document.getElementById('openSecurityBtn').addEventListener('click', () => {
+        document.getElementById('sbUrlInput').value = cloudCfg.url || '';
+        document.getElementById('sbKeyInput').value = cloudCfg.anonKey || '';
+        document.getElementById('sbEmailInput').value = cloudCfg.email || '';
+        updateSyncIndicator();
+        openModal('securityModal');
+      });
+
+      document.querySelectorAll('[data-sec-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.secTab;
+          document.querySelectorAll('[data-sec-tab]').forEach(b => b.classList.toggle('active', b === btn));
+          document.getElementById('secPanelE2EE').classList.toggle('hidden', target !== 'e2ee');
+          document.getElementById('secPanelCloud').classList.toggle('hidden', target !== 'cloud');
+          document.getElementById('secPanelBackup').classList.toggle('hidden', target !== 'backup');
+        });
+      });
+
+      document.getElementById('enableE2eeBtn').addEventListener('click', async () => {
+        const pass = document.getElementById('e2eePassInput').value.trim();
+        if (pass.length < 4) {
+          showToast('رمز قفل شخصی حداقل باید ۴ کاراکتر باشه.');
+          return;
+        }
+        activePassphrase = pass;
+        document.getElementById('e2eePassInput').value = '';
+        await persistState(true);
+        updateSyncIndicator();
+        showToast('رمزنگاری AES-256-GCM فعال شد 🔐');
+      });
+
+      document.getElementById('disableE2eeBtn').addEventListener('click', async () => {
+        activePassphrase = null;
+        await persistState(true);
+        updateSyncIndicator();
+        showToast('قفل رمزنگاری برداشته شد.');
+      });
+
+      document.getElementById('testEncryptBtn').addEventListener('click', async () => {
+        const box = document.getElementById('cipherPreviewBox');
+        const pass = activePassphrase || document.getElementById('e2eePassInput').value.trim() || 'demo-secret-key';
+        try {
+          const sample = {
+            mindSample: state.mindCards[0] ? state.mindCards[0].title : 'متن نمونه',
+            todosCount: state.todos.length
+          };
+          const enc = await encryptJsonPayload(sample, pass);
+          box.textContent = JSON.stringify(enc, null, 2);
+        } catch (err) {
+          box.textContent = 'Web Crypto در این محیط در دسترس نبود.';
+        }
+      });
+
+      // قفل سریع و بازگشایی
+      document.getElementById('quickLockBtn').addEventListener('click', () => {
+        if (!activePassphrase) return;
+        activePassphrase = null;
+        document.getElementById('unlockPassInput').value = '';
+        document.getElementById('lockScreen').classList.remove('hidden');
+      });
+
+      document.getElementById('unlockAppBtn').addEventListener('click', async () => {
+        const pass = document.getElementById('unlockPassInput').value.trim();
+        if (!pass) return;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const env = JSON.parse(raw);
+          const decrypted = await decryptJsonPayload(env, pass);
+          activePassphrase = pass;
+          state = { ...createInitialData(), ...decrypted };
+          document.getElementById('lockScreen').classList.add('hidden');
+          renderAll();
+          showToast('خوش برگشتی! قفل با موفقیت باز شد 🌿');
+        } catch (err) {
+          showToast('رمز اشتباهه! دوباره امتحان کن.');
+        }
+      });
+
+      document.getElementById('unlockPassInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') document.getElementById('unlockAppBtn').click();
+      });
+
+      // ورود / ثبت‌نام Supabase
+      async function handleSupabaseAuth(mode) {
+        const url = document.getElementById('sbUrlInput').value.trim();
+        const key = document.getElementById('sbKeyInput').value.trim();
+        const email = document.getElementById('sbEmailInput').value.trim();
+        const password = document.getElementById('sbPassInput').value;
+        if (!url || !key || !email || !password) {
+          showToast('همه فیلدهای اتصال و ایمیل/رمز رو پر کن.');
+          return;
+        }
+        cloudCfg.url = url;
+        cloudCfg.anonKey = key;
+        cloudCfg.email = email;
+        saveCloudConfig();
+
+        try {
+          if (mode === 'signin') {
+            const data = await supabaseAuthRequest('token?grant_type=password', { email, password });
+            cloudCfg.accessToken = data.access_token;
+            cloudCfg.refreshToken = data.refresh_token || '';
+            cloudCfg.userId = data.user && data.user.id ? data.user.id : '';
+            saveCloudConfig();
+            updateSyncIndicator();
+            await pullFromSupabase();
+          } else {
+            const data = await supabaseAuthRequest('signup', { email, password });
+            if (data.access_token && data.user) {
+              cloudCfg.accessToken = data.access_token;
+              cloudCfg.refreshToken = data.refresh_token || '';
+              cloudCfg.userId = data.user.id;
+              saveCloudConfig();
+              updateSyncIndicator();
+              await pushToSupabase(false);
+            } else {
+              showToast('ثبت‌نام انجام شد! اگه تأیید ایمیل روشنه، ایمیلت رو تایید کن و وارد شو.');
+            }
+          }
+        } catch (err) {
+          showToast(`خطا: ${err.message}`);
+        }
+      }
+
+      document.getElementById('sbSignInBtn').addEventListener('click', () => handleSupabaseAuth('signin'));
+      document.getElementById('sbSignUpBtn').addEventListener('click', () => handleSupabaseAuth('signup'));
+      document.getElementById('sbSyncNowBtn').addEventListener('click', pullFromSupabase);
+      document.getElementById('sbSignOutBtn').addEventListener('click', () => {
+        cloudCfg.accessToken = '';
+        cloudCfg.refreshToken = '';
+        cloudCfg.userId = '';
+        saveCloudConfig();
+        updateSyncIndicator();
+        showToast('از حساب ابری خارج شدی (دیتاهای محلی سر جاشون هستن).');
+      });
+
+      // بکاپ و کپی SQL
+      document.getElementById('exportBackupBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ app: 'zehnyar', version: 1, data: state }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'zehnyar-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('فایل بکاپ دانلود شد 💾');
+      });
+
+      document.getElementById('importBackupBtn').addEventListener('click', () => {
+        document.getElementById('backupFileInput').click();
+      });
+
+      document.getElementById('backupFileInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            const imp = parsed && parsed.data ? parsed.data : parsed;
+            if (!imp || !Array.isArray(imp.mindCards)) {
+              showToast('فایل بکاپ معتبر ذهن‌یار نیست.');
+              return;
+            }
+            state = { ...createInitialData(), ...imp };
+            persistState();
+            renderAll();
+            closeModal('securityModal');
+            showToast('اطلاعات با موفقیت بازیابی شد ✨');
+          } catch (err) {
+            showToast('خطا در خواندن فایل JSON.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('copySqlBtn').addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(SUPABASE_SQL_SNIPPET).then(() => showToast('کد SQL کپی شد ✓')).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          const ta = document.createElement('textarea');
+          ta.value = SUPABASE_SQL_SNIPPET;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('کد SQL کپی شد ✓');
+        }
+      });
+
+      // بستن مودال‌ها
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', e => {
+          if (e.target === bd) bd.classList.remove('open');
+        });
+      });
+
+      document.getElementById('toastUndoBtn').addEventListener('click', () => {
+        const fn = undoCallback;
+        undoCallback = null;
+        document.getElementById('toastWrap').classList.remove('show');
+        if (typeof fn === 'function') fn();
+      });
+    }
+
+    /* =====================================================================
+       ۸. راه‌اندازی PWA Manifest و Service Worker
+       ===================================================================== */
+    function setupPwa() {
+      try {
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%232E7D63'/%3E%3Crect x='110' y='136' width='292' height='240' rx='54' fill='%23FFFFFF'/%3E%3Crect x='152' y='198' width='208' height='32' rx='16' fill='%232E7D63'/%3E%3Crect x='152' y='260' width='140' height='32' rx='16' fill='%23E09F3E'/%3E%3C/svg%3E";
+        const manifest = {
+          name: 'ذهن‌یار — فضای آرام ذهن و کارها',
+          short_name: 'ذهن‌یار',
+          start_url: '.',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#F3F7F4',
+          theme_color: '#2E7D63',
+          dir: 'rtl',
+          lang: 'fa',
+          icons: [{ src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+
+      try {
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          });
+        }
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       ۹. شروع برنامه
+       ===================================================================== */
+    setupPwa();
+    const needsUnlock = loadInitialState();
+    bindEvents();
+    if (needsUnlock) {
+      applyTheme();
+      document.getElementById('lockScreen').classList.remove('hidden');
+    } else {
+      renderAll();
+    }
+    startDeckTicker();
+  </script>
+</body>
+</html>
