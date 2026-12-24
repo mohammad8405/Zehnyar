@@ -1,9 +1,9 @@
 // =====================================================================
-// Service Worker اختصاصی وب‌اپ «ذهن‌یار» برای اجرای آفلاین و تاب‌آوری در قطعی اینترنت
-// این فایل را دقیقاً کنار index.html در مخزن گیت‌هاب قرار دهید
+// Service Worker اختصاصی وب‌اپ «ذهن‌یار» (نسخه‌ی ۱۰۰٪ لوکال و آفلاین)
+// این فایل را دقیقاً کنار index.html روی گیت‌هاب آپلود کنید
 // =====================================================================
 
-const CACHE_NAME = 'zehnyar-offline-v1';
+const CACHE_NAME = 'zehnyar-local-offline-v1';
 const CORE_ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', event => {
@@ -22,11 +22,8 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
-// استراتژی Network-First برای فایل‌های اپ؛ درخواست‌های API سرور Supabase کش نمی‌شوند
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  const url = event.request.url || '';
-  if (url.includes('supabase.co')) return;
 
   event.respondWith(
     fetch(event.request)

@@ -1298,12 +1298,10 @@
         </div>
       </div>
       <div class="top-actions">
-        <button type="button" class="sync-pill" id="openSecurityBtn" title="سینک ابری، رمزنگاری و بکاپ">
-          <span class="sync-dot" id="syncStatusDot"></span>
-          <span id="syncStatusText">محلی</span>
-          <span id="e2eeLockBadge" class="hidden" title="رمزنگاری E2EE فعال است">🔐</span>
+        <button type="button" class="sync-pill" id="openBackupBtn" title="بکاپ و بازیابی داده‌ها">
+          <span>💾</span>
+          <span>بکاپ</span>
         </button>
-        <button type="button" class="icon-btn hidden" id="quickLockBtn" title="قفل کردن صفحه">🔒</button>
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="تغییر تم شب و روز" title="تغییر تم شب و روز">🌙</button>
       </div>
     </header>
@@ -1483,117 +1481,24 @@
     </div>
   </div>
 
-  <!-- مودال امنیت، رمزنگاری E2EE و همگام‌سازی ابری Supabase -->
-  <div class="modal-backdrop" id="securityModal">
-    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="securityModalTitle">
+  <!-- مودال بکاپ و بازیابی (کاملاً لوکال، مشابه جیب‌یار) -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
       <div class="modal-header">
-        <h3 class="modal-title" id="securityModalTitle">🛡️ امنیت، رمزنگاری و همگام‌سازی ابری</h3>
-        <button type="button" class="modal-close" data-close-modal="securityModal">✕</button>
+        <h3 class="modal-title" id="backupModalTitle">💾 بکاپ و بازیابی داده‌ها</h3>
+        <button type="button" class="modal-close" data-close-modal="backupModal">✕</button>
       </div>
-
-      <div class="security-tabs" role="tablist">
-        <button type="button" class="security-tab-btn active" data-sec-tab="e2ee">🔐 رمزنگاری E2EE</button>
-        <button type="button" class="security-tab-btn" data-sec-tab="cloud">☁️ سرور Supabase</button>
-        <button type="button" class="security-tab-btn" data-sec-tab="backup">💾 بکاپ و SQL</button>
+      <div class="info-callout">
+        همه‌ی دغدغه‌ها و کارهات فقط روی دستگاه خودت ذخیره می‌شن و به هیچ سروری ارسال نمی‌شن. هر چند وقت یک‌بار فایل بکاپ (<span dir="ltr">zehnyar-backup.json</span>) رو دانلود کن تا همیشه یک نسخه‌ی امن پیش خودت داشته باشی.
       </div>
-
-      <!-- پنل ۱: رمزنگاری سمت کلاینت (AES-256-GCM) -->
-      <div id="secPanelE2EE">
-        <div class="info-callout">
-          <strong>لایه ۳ امنیت (End-to-End Encryption):</strong><br/>
-          وقتی رمز قفل شخصی بذاری، مرورگر خودت با الگوریتم <strong>PBKDF2 + AES-256-GCM</strong> همه‌ی دغدغه‌ها و کارهات رو <em>قبل از ارسال به سرور</em> رمزنگاری می‌کنه. حتی مدیر سرور هم فقط متن رمز‌شده می‌بینه.
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="e2eePassInput">رمز قفل شخصی (Passphrase)</label>
-          <input type="password" class="text-input" id="e2eePassInput" placeholder="مثلاً یک عبارت قوی که فقط خودت بلدی..." autocomplete="new-password" />
-        </div>
-
-        <div class="modal-actions" style="margin-top:8px; margin-bottom:14px;">
-          <button type="button" class="btn-primary" id="enableE2eeBtn">🔐 فعال‌سازی / تغییر رمز</button>
-          <button type="button" class="btn-secondary" id="disableE2eeBtn">برداشتن رمز</button>
-        </div>
-
-        <div class="field-group">
-          <div style="display:flex; align-items:center; justify-content:space-between;">
-            <span class="field-label">🧪 بازرسی زنده: دیتای تو روی سرور این شکلی ذخیره می‌شه</span>
-            <button type="button" class="chip-action-btn" id="testEncryptBtn">تست رمزنگاری</button>
-          </div>
-          <div class="cipher-preview" id="cipherPreviewBox">برای دیدن خروجی واقعی AES-256-GCM روی «تست رمزنگاری» بزن.</div>
-        </div>
+      <div class="modal-actions" style="margin-top:0; margin-bottom:12px;">
+        <button type="button" class="btn-primary" id="exportBackupBtn">⬇️ دانلود بکاپ (JSON)</button>
+        <button type="button" class="btn-secondary" id="importBackupBtn">⬆️ بازیابی از فایل</button>
+        <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden" />
       </div>
-
-      <!-- پنل ۲: اتصال به سرور شخصی Supabase -->
-      <div id="secPanelCloud" class="hidden">
-        <div class="info-callout">
-          <strong>لایه ۱ و ۲ امنیت (Auth + Row Level Security):</strong><br/>
-          آدرس پروژه و کلید عمومی (Anon Key) اکانت رایگان Supabase خودت رو وارد کن و با ایمیل خودت لاگین شو تا بین گوشی و لپ‌تاپ سینک شه.
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="sbUrlInput">Supabase Project URL</label>
-          <input type="url" class="text-input" dir="ltr" id="sbUrlInput" placeholder="https://xxxxx.supabase.co" autocomplete="off" />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="sbKeyInput">Supabase Publishable / Anon Key</label>
-          <input type="text" class="text-input" dir="ltr" id="sbKeyInput" placeholder="sb_publishable_..." autocomplete="off" />
-        </div>
-
-        <div id="sbAuthLoggedOutBox">
-          <div class="field-group">
-            <label class="field-label" for="sbEmailInput">ایمیل اکانت شخصی</label>
-            <input type="email" class="text-input" dir="ltr" id="sbEmailInput" placeholder="you@example.com" autocomplete="email" />
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="sbPassInput">رمز عبور اکانت</label>
-            <input type="password" class="text-input" dir="ltr" id="sbPassInput" placeholder="حداقل ۶ کاراکتر" autocomplete="current-password" />
-          </div>
-          <div class="modal-actions">
-            <button type="button" class="btn-primary" id="sbSignInBtn">ورود و سینک</button>
-            <button type="button" class="btn-secondary" id="sbSignUpBtn">ثبت‌نام جدید</button>
-          </div>
-        </div>
-
-        <div id="sbAuthLoggedInBox" class="hidden">
-          <div class="info-callout" id="sbLoggedUserInfo">متصل به اکانت ابری</div>
-          <div class="modal-actions">
-            <button type="button" class="btn-primary" id="sbSyncNowBtn">☁️ همگام‌سازی الان</button>
-            <button type="button" class="btn-secondary" id="sbSignOutBtn">خروج از حساب</button>
-          </div>
-        </div>
+      <div id="lastBackupNote" style="font-size:11.5px; color:var(--text-muted); background:var(--surface-soft); padding:9px 12px; border-radius:12px; text-align:center;">
+        هنوز بکاپی گرفته نشده است.
       </div>
-
-      <!-- پنل ۳: بکاپ JSON + کد SQL آماده برای دیتابیس Supabase -->
-      <div id="secPanelBackup" class="hidden">
-        <div class="modal-actions" style="margin-top:0; margin-bottom:14px;">
-          <button type="button" class="btn-primary" id="exportBackupBtn">⬇️ دانلود بکاپ JSON</button>
-          <button type="button" class="btn-secondary" id="importBackupBtn">⬆️ بازیابی بکاپ</button>
-          <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden" />
-        </div>
-
-        <div class="field-group">
-          <div style="display:flex; align-items:center; justify-content:space-between;">
-            <span class="field-label">🛠️ کد SQL ساخت جدول و قفل RLS در Supabase</span>
-            <button type="button" class="chip-action-btn" id="copySqlBtn">کپی کد SQL</button>
-          </div>
-          <pre class="cipher-preview" id="supabaseSqlCode" style="max-height:170px; margin:0;"></pre>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- صفحه قفل E2EE هنگام بازگشایی امن -->
-  <div class="lock-screen hidden" id="lockScreen">
-    <div class="lock-card">
-      <div style="font-size:38px; margin-bottom:8px;">🔐</div>
-      <h2 style="margin:0 0 6px; font-size:18px; font-weight:800;">ذهن‌یار قفل است</h2>
-      <p style="margin:0 0 16px; font-size:12.5px; color:var(--text-muted); line-height:1.7;">
-        رمز قفل شخصی (E2EE) رو وارد کن تا کارت‌های رمزنگاری‌شده فقط توی مرورگر خودت باز بشن.
-      </p>
-      <div class="field-group">
-        <input type="password" class="text-input" id="unlockPassInput" placeholder="رمز قفل شخصی..." autocomplete="current-password" />
-      </div>
-      <button type="button" class="btn-primary" id="unlockAppBtn" style="width:100%; height:44px;">باز کردن قفل</button>
     </div>
   </div>
 
@@ -1607,11 +1512,10 @@
 
   <script>
     /* =====================================================================
-       ۱. تنظیمات پایه، کلیدهای حافظه و برچسب‌ها
+       ۱. تنظیمات پایه، کلید حافظه محلی و برچسب‌ها (نسخه‌ی ۱۰۰٪ لوکال و آفلاین)
        ===================================================================== */
-    const STORAGE_KEY = 'zehnyar_app_v1';
-    const VAULT_META_KEY = 'zehnyar_vault_meta_v1';
-    const CLOUD_CFG_KEY = 'zehnyar_cloud_cfg_v1';
+    const STORAGE_KEY = 'zehnyar_local_v1';
+    const BACKUP_FILENAME = 'zehnyar-backup.json';
 
     const TAG_META = {
       thought: { label: '💭 درگیری فکری', cls: 'tag-thought' },
@@ -1620,20 +1524,6 @@
       goal: { label: '🎯 چیزی که روش کار می‌کنم', cls: 'tag-goal' },
       idea: { label: '💡 ایده و یادداشت', cls: 'tag-idea' }
     };
-
-    const SUPABASE_SQL_SNIPPET = `create table if not exists public.user_vault (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  payload jsonb not null,
-  updated_at timestamptz not null default now()
-);
-
-alter table public.user_vault enable row level security;
-
-create policy "Only owner can read/write own vault"
-  on public.user_vault
-  for all
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);`;
 
     const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
     function toFa(val) {
@@ -1663,78 +1553,17 @@ create policy "Only owner can read/write own vault"
     }
 
     /* =====================================================================
-       ۲. موتور رمزنگاری واقعی سمت کلاینت (Web Crypto: PBKDF2 + AES-256-GCM)
-       ===================================================================== */
-    function bufToBase64(buffer) {
-      const bytes = new Uint8Array(buffer);
-      let binary = '';
-      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-      return btoa(binary);
-    }
-
-    function base64ToBuf(base64) {
-      const binary = atob(base64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      return bytes;
-    }
-
-    async function deriveAesKey(passphrase, saltBytes) {
-      const enc = new TextEncoder();
-      const baseKey = await crypto.subtle.importKey(
-        'raw',
-        enc.encode(passphrase),
-        'PBKDF2',
-        false,
-        ['deriveKey']
-      );
-      return crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
-        baseKey,
-        { name: 'AES-GCM', length: 256 },
-        false,
-        ['encrypt', 'decrypt']
-      );
-    }
-
-    async function encryptJsonPayload(dataObj, passphrase) {
-      const enc = new TextEncoder();
-      const salt = crypto.getRandomValues(new Uint8Array(16));
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-      const key = await deriveAesKey(passphrase, salt);
-      const plainBytes = enc.encode(JSON.stringify(dataObj));
-      const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plainBytes);
-      return {
-        encrypted: true,
-        alg: 'AES-256-GCM',
-        kdf: 'PBKDF2-SHA256-100k',
-        salt: bufToBase64(salt),
-        iv: bufToBase64(iv),
-        ct: bufToBase64(cipherBuf)
-      };
-    }
-
-    async function decryptJsonPayload(envelope, passphrase) {
-      const salt = base64ToBuf(envelope.salt);
-      const iv = base64ToBuf(envelope.iv);
-      const ct = base64ToBuf(envelope.ct);
-      const key = await deriveAesKey(passphrase, salt);
-      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
-      return JSON.parse(new TextDecoder().decode(plainBuf));
-    }
-
-    /* =====================================================================
-       ۳. وضعیت برنامه (State) + نمونه‌های اولیه قابل ویرایش
+       ۲. وضعیت برنامه (State) و ذخیره‌سازی محلی در localStorage
        ===================================================================== */
     function createInitialData() {
       return {
         version: 1,
-        updatedAt: Date.now(),
         theme: 'light',
         activeTab: 'mind',
         mindView: 'deck',
         mindStatusFilter: 'active',
         todoFilter: 'active',
+        lastBackupAt: null,
         mindCards: [
           {
             id: makeId(),
@@ -1749,34 +1578,15 @@ create policy "Only owner can read/write own vault"
           },
           {
             id: makeId(),
-            title: 'شفاف کردن مسیر پروژه جدید',
-            body: 'هنوز دقیق نمی‌دونم اولویت اولم تو ماه آینده چیه؛ باید بشینم دو سه تا گزینه‌ی اصلی رو روی کاغذ سبک‌سنگین کنم.',
+            title: 'شفاف کردن اولویت‌های این ماه',
+            body: 'می‌خوام دو سه تا موضوع اصلی که ذهنم رو درگیر کرده همین‌جا نگه دارم و قدم‌به‌قدم روشون کار کنم.',
             tag: 'thought',
             resolved: false,
             createdAt: 'دیروز',
             notes: []
-          },
-          {
-            id: makeId(),
-            title: 'یادگیری عمیق‌تر امنیت وب و سرور',
-            body: 'دوست دارم بدونم داده‌های شخصیم دقیقاً چطور رمزنگاری و سینک می‌شن تا هم اپ خودم امن باشه هم تجربه‌م بره بالا.',
-            tag: 'goal',
-            resolved: false,
-            createdAt: '۲ روز پیش',
-            notes: []
           }
         ],
         todos: [
-          {
-            id: makeId(),
-            title: 'ساخت پروژه رایگان Supabase برای سینک ذهن‌یار',
-            desc: '۱. ساخت پروژه در supabase.com\n۲. اجرای کد SQL از بخش «بکاپ و SQL» برای فعال شدن قفل RLS\n۳. وارد کردن URL و Anon Key داخل تنظیمات اپ',
-            important: true,
-            done: false,
-            expanded: true,
-            fromMindTitle: 'یادگیری عمیق‌تر امنیت وب و سرور',
-            createdAt: 'امروز'
-          },
           {
             id: makeId(),
             title: 'پیاده‌روی ۲۰ دقیقه‌ای بدون هدفون',
@@ -1784,7 +1594,7 @@ create policy "Only owner can read/write own vault"
             important: false,
             done: false,
             expanded: false,
-            fromMindTitle: '',
+            fromMindTitle: 'تعادل بین کار و استراحت ذهنی',
             createdAt: 'امروز'
           }
         ]
@@ -1792,10 +1602,7 @@ create policy "Only owner can read/write own vault"
     }
 
     let state = createInitialData();
-    let activePassphrase = null; // فقط در رم نگهداری می‌شود، هرگز به سرور نمی‌رود
-    let cloudCfg = { url: '', anonKey: '', accessToken: '', refreshToken: '', userId: '', email: '' };
 
-    // وضعیت‌های رابط کاربری
     let deckIndex = 0;
     let deckPlaying = true;
     let deckHovered = false;
@@ -1811,200 +1618,36 @@ create policy "Only owner can read/write own vault"
     let newTodoImportant = false;
     let toastTimer = null;
     let undoCallback = null;
-    let syncDebounceTimer = null;
 
-    /* =====================================================================
-       ۴. ذخیره‌سازی محلی امن + همگام‌سازی با Supabase (REST + Auth)
-       ===================================================================== */
-    function loadCloudConfig() {
+    function saveState() {
       try {
-        const raw = localStorage.getItem(CLOUD_CFG_KEY);
-        if (raw) cloudCfg = { ...cloudCfg, ...JSON.parse(raw) };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
 
-    function saveCloudConfig() {
-      try {
-        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
-      } catch (e) {}
-    }
-
-    async function persistState(triggerCloud = true) {
-      state.updatedAt = Date.now();
-      try {
-        if (activePassphrase && window.crypto && crypto.subtle) {
-          const encPayload = await encryptJsonPayload(state, activePassphrase);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(encPayload));
-          localStorage.setItem(VAULT_META_KEY, JSON.stringify({ e2ee: true }));
-        } else {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          localStorage.setItem(VAULT_META_KEY, JSON.stringify({ e2ee: false }));
-        }
-      } catch (e) {}
-
-      if (triggerCloud && cloudCfg.url && cloudCfg.anonKey && cloudCfg.accessToken && cloudCfg.userId) {
-        clearTimeout(syncDebounceTimer);
-        syncDebounceTimer = setTimeout(() => {
-          pushToSupabase(true);
-        }, 1200);
-      }
-    }
-
-    function loadInitialState() {
-      loadCloudConfig();
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          persistState(false);
-          return false; // locked = false
-        }
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.encrypted === true && parsed.ct) {
-          return true; // نیاز به باز کردن قفل با Passphrase
-        }
-        if (parsed && typeof parsed === 'object') {
-          state = { ...createInitialData(), ...parsed };
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = {
+              ...createInitialData(),
+              ...parsed,
+              mindCards: Array.isArray(parsed.mindCards) ? parsed.mindCards : [],
+              todos: Array.isArray(parsed.todos) ? parsed.todos : []
+            };
+          }
+        } else {
+          saveState();
         }
       } catch (e) {
         state = createInitialData();
       }
-      return false;
-    }
-
-    function getCleanSupabaseOrigin(rawUrl) {
-      try {
-        const u = new URL(String(rawUrl || '').trim());
-        return u.origin;
-      } catch (e) {
-        return String(rawUrl || '').trim().replace(/\/+$/, '');
-      }
-    }
-
-    async function supabaseAuthRequest(endpoint, bodyObj) {
-      const base = getCleanSupabaseOrigin(cloudCfg.url);
-      const res = await fetch(`${base}/auth/v1/${endpoint}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': cloudCfg.anonKey
-        },
-        body: JSON.stringify(bodyObj)
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(json.error_description || json.msg || json.message || 'خطا در احراز هویت');
-      }
-      return json;
-    }
-
-    async function refreshSupabaseSession() {
-      if (!cloudCfg.url || !cloudCfg.anonKey || !cloudCfg.refreshToken) return false;
-      try {
-        const data = await supabaseAuthRequest('token?grant_type=refresh_token', {
-          refresh_token: cloudCfg.refreshToken
-        });
-        if (data && data.access_token) {
-          cloudCfg.accessToken = data.access_token;
-          if (data.refresh_token) cloudCfg.refreshToken = data.refresh_token;
-          saveCloudConfig();
-          return true;
-        }
-      } catch (e) {}
-      return false;
-    }
-
-    async function pushToSupabase(silent = false, retried = false) {
-      if (!cloudCfg.url || !cloudCfg.anonKey || !cloudCfg.accessToken || !cloudCfg.userId) return;
-      try {
-        const payloadToStore = (activePassphrase && window.crypto && crypto.subtle)
-          ? await encryptJsonPayload(state, activePassphrase)
-          : state;
-
-        const base = getCleanSupabaseOrigin(cloudCfg.url);
-        const res = await fetch(`${base}/rest/v1/user_vault?on_conflict=user_id`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': cloudCfg.anonKey,
-            'Authorization': `Bearer ${cloudCfg.accessToken}`,
-            'Prefer': 'resolution=merge-duplicates'
-          },
-          body: JSON.stringify({
-            user_id: cloudCfg.userId,
-            payload: payloadToStore,
-            updated_at: new Date().toISOString()
-          })
-        });
-        if (res.status === 401 && !retried && await refreshSupabaseSession()) {
-          return pushToSupabase(silent, true);
-        }
-        if (!res.ok) throw new Error('خطا در ذخیره ابری');
-        updateSyncIndicator();
-        if (!silent) showToast('داده‌ها با موفقیت روی سرور شخصی سینک شد ☁️');
-      } catch (err) {
-        if (!silent) showToast('سرور پاسخ نداد؛ اینترنت یا حالت Pause پروژه در Supabase رو چک کن.');
-      }
-    }
-
-    let isPullingCloud = false;
-
-    async function pullFromSupabase(silent = false, retried = false) {
-      if (!cloudCfg.url || !cloudCfg.anonKey || !cloudCfg.accessToken || !cloudCfg.userId) return;
-      if (isPullingCloud && !retried) return;
-      isPullingCloud = true;
-      try {
-        const base = getCleanSupabaseOrigin(cloudCfg.url);
-        const res = await fetch(`${base}/rest/v1/user_vault?user_id=eq.${encodeURIComponent(cloudCfg.userId)}&select=payload`, {
-          headers: {
-            'apikey': cloudCfg.anonKey,
-            'Authorization': `Bearer ${cloudCfg.accessToken}`
-          }
-        });
-        if (res.status === 401 && !retried && await refreshSupabaseSession()) {
-          isPullingCloud = false;
-          return pullFromSupabase(silent, true);
-        }
-        if (!res.ok) throw new Error('خطا در دریافت از سرور');
-        const rows = await res.json();
-        if (!Array.isArray(rows) || !rows.length || !rows[0].payload) {
-          await pushToSupabase(true);
-          return;
-        }
-        let remoteData = rows[0].payload;
-        if (remoteData.encrypted === true && remoteData.ct) {
-          if (!activePassphrase) {
-            if (!silent) showToast('دیتای روی سرور رمزنگاری شده؛ اول رمز E2EE خودت رو وارد کن 🔐');
-            return;
-          }
-          remoteData = await decryptJsonPayload(remoteData, activePassphrase);
-        }
-        if (remoteData && (remoteData.updatedAt || 0) > (state.updatedAt || 0)) {
-          state = { ...createInitialData(), ...remoteData };
-          await persistState(false);
-          renderAll();
-          showToast('تغییرات جدید از سرور همگام‌سازی شد ☁️');
-        } else if (!silent) {
-          await pushToSupabase(false);
-        }
-      } catch (err) {
-        if (!silent) showToast('نتونستم از سرور بخونم (ممکنه رمز E2EE متفاوت باشه یا اینترنت قطع باشه).');
-      } finally {
-        isPullingCloud = false;
-      }
-    }
-
-    let autoSyncTimer = null;
-    function startAutoCloudPull() {
-      if (autoSyncTimer) clearInterval(autoSyncTimer);
-      autoSyncTimer = setInterval(() => {
-        if (document.visibilityState === 'visible' && document.getElementById('lockScreen').classList.contains('hidden')) {
-          pullFromSupabase(true);
-        }
-      }, 20000);
     }
 
     /* =====================================================================
-       ۵. رندر رابط کاربری (دک شناور، لیست دغدغه‌ها، To-Do List)
+       ۳. رندر رابط کاربری (دک شناور، لیست دغدغه‌ها، کارهای من)
        ===================================================================== */
     function applyTheme() {
       const isDark = state.theme === 'dark';
@@ -2014,28 +1657,12 @@ create policy "Only owner can read/write own vault"
       if (meta) meta.setAttribute('content', isDark ? '#0D1513' : '#2E7D63');
     }
 
-    function updateSyncIndicator() {
-      const dot = document.getElementById('syncStatusDot');
-      const txt = document.getElementById('syncStatusText');
-      const e2eeBadge = document.getElementById('e2eeLockBadge');
-      const lockBtn = document.getElementById('quickLockBtn');
-      const isCloud = !!(cloudCfg.url && cloudCfg.accessToken && cloudCfg.userId);
-
-      dot.classList.toggle('online', isCloud);
-      txt.textContent = isCloud ? 'ابری' : 'محلی';
-      e2eeBadge.classList.toggle('hidden', !activePassphrase);
-      lockBtn.classList.toggle('hidden', !activePassphrase);
-
-      const outBox = document.getElementById('sbAuthLoggedOutBox');
-      const inBox = document.getElementById('sbAuthLoggedInBox');
-      const infoEl = document.getElementById('sbLoggedUserInfo');
-      if (outBox && inBox) {
-        outBox.classList.toggle('hidden', isCloud);
-        inBox.classList.toggle('hidden', !isCloud);
-        if (isCloud && infoEl) {
-          infoEl.textContent = `متصل با ایمیل: ${cloudCfg.email || 'اکانت شخصی'} — قفل RLS فعال ✓`;
-        }
-      }
+    function updateLastBackupNote() {
+      const el = document.getElementById('lastBackupNote');
+      if (!el) return;
+      el.textContent = state.lastBackupAt
+        ? `آخرین بکاپ ثبت‌شده: ${state.lastBackupAt}`
+        : 'هنوز بکاپی گرفته نشده است.';
     }
 
     function getFilteredMindCards() {
@@ -2188,12 +1815,7 @@ create policy "Only owner can read/write own vault"
       const container = document.getElementById('mindListContainer');
       const cards = getFilteredMindCards();
       if (!cards.length) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-state-icon">📑</div>
-            <p>در این بخش کارتی وجود نداره.</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📑</div><p>در این بخش کارتی وجود نداره.</p></div>`;
         return;
       }
 
@@ -2251,12 +1873,7 @@ create policy "Only owner can read/write own vault"
 
       const container = document.getElementById('todoListContainer');
       if (!filtered.length) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-state-icon">🌿</div>
-            <p>در این فیلد کاری نیست؛ هر وقت کار جدیدی داشتی بالا بنویس.</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🌿</div><p>در این بخش کاری نیست؛ هر وقت کار جدیدی داشتی بالا بنویس.</p></div>`;
         return;
       }
 
@@ -2299,14 +1916,14 @@ create policy "Only owner can read/write own vault"
 
     function renderAll() {
       applyTheme();
-      updateSyncIndicator();
+      updateLastBackupNote();
       renderTabs();
       renderMindSection();
       renderTodos();
     }
 
     /* =====================================================================
-       ۶. مودال‌ها و اعلان‌ها
+       ۴. مودال‌ها، بکاپ JSON و اعلان‌ها
        ===================================================================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -2380,7 +1997,7 @@ create policy "Only owner can read/write own vault"
 
     function spawnTodoFromMind(card) {
       if (!card) return;
-      const newTask = {
+      state.todos.unshift({
         id: makeId(),
         title: `اقدام برای: ${card.title}`,
         desc: card.body ? `مربوط به دغدغه «${card.title}»:\n${card.body}` : '',
@@ -2389,11 +2006,10 @@ create policy "Only owner can read/write own vault"
         expanded: true,
         fromMindTitle: card.title,
         createdAt: nowFaLabel()
-      };
-      state.todos.unshift(newTask);
-      persistState();
+      });
+      saveState();
       renderTodos();
-      showToast(`به «کارهای من» اضافه شد ⚡`);
+      showToast('به «کارهای من» اضافه شد ⚡');
     }
 
     function openTodoEdit(todoId) {
@@ -2405,35 +2021,98 @@ create policy "Only owner can read/write own vault"
       openModal('todoEditModal');
     }
 
+    function exportBackup() {
+      const nowStr = nowFaLabel();
+      state.lastBackupAt = nowStr;
+      saveState();
+      updateLastBackupNote();
+
+      const payload = {
+        app: 'zehnyar',
+        mode: 'local',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = BACKUP_FILENAME;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`فایل بکاپ (${BACKUP_FILENAME}) ذخیره شد 💾`);
+    }
+
+    function handleBackupImport(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const imp = parsed && parsed.data ? parsed.data : parsed;
+          if (!imp || !Array.isArray(imp.mindCards)) {
+            showToast('این فایل بکاپ معتبر ذهن‌یار نیست.');
+            return;
+          }
+          state = {
+            ...createInitialData(),
+            ...imp,
+            mindCards: Array.isArray(imp.mindCards) ? imp.mindCards : [],
+            todos: Array.isArray(imp.todos) ? imp.todos : []
+          };
+          saveState();
+          renderAll();
+          closeModal('backupModal');
+          showToast('همه‌ی اطلاعاتت با موفقیت بازیابی شد ✨');
+        } catch (err) {
+          showToast('خطا در خواندن فایل بکاپ. لطفاً فایل JSON درست انتخاب کن.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
     /* =====================================================================
-       ۷. اتصال رویدادها (Event Listeners)
+       ۵. اتصال رویدادها (Event Listeners)
        ===================================================================== */
     function bindEvents() {
-      document.getElementById('supabaseSqlCode').textContent = SUPABASE_SQL_SNIPPET;
-
-      // تغییر تم
       document.getElementById('themeToggleBtn').addEventListener('click', () => {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        persistState();
+        saveState();
         applyTheme();
       });
 
-      // ناوبری پایین
+      document.getElementById('openBackupBtn').addEventListener('click', () => {
+        updateLastBackupNote();
+        openModal('backupModal');
+      });
+
+      document.getElementById('exportBackupBtn').addEventListener('click', exportBackup);
+      document.getElementById('importBackupBtn').addEventListener('click', () => {
+        document.getElementById('backupFileInput').click();
+      });
+      document.getElementById('backupFileInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        handleBackupImport(file);
+        e.target.value = '';
+      });
+
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeTab = btn.dataset.tab;
-          persistState(false);
+          saveState();
           renderTabs();
           if (state.activeTab === 'mind') renderMindSection();
         });
       });
 
-      // سوییچ نمای دک / لیست و فعال / حل‌شده
       document.querySelectorAll('[data-mind-view]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.mindView = btn.dataset.mindView;
           deckElapsedMs = 0;
-          persistState(false);
+          saveState();
           renderMindSection();
         });
       });
@@ -2443,12 +2122,11 @@ create policy "Only owner can read/write own vault"
           state.mindStatusFilter = btn.dataset.mindStatus;
           deckIndex = 0;
           deckElapsedMs = 0;
-          persistState(false);
+          saveState();
           renderMindSection();
         });
       });
 
-      // کنترل‌های دک شناور + لمس و سوایپ
       const deckStage = document.getElementById('deckStage');
       let touchStartX = 0;
 
@@ -2462,9 +2140,7 @@ create policy "Only owner can read/write own vault"
         deckHovered = false;
         if (e.changedTouches && e.changedTouches[0]) {
           const dx = e.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(dx) > 45) {
-            advanceDeck(dx > 0 ? -1 : 1);
-          }
+          if (Math.abs(dx) > 45) advanceDeck(dx > 0 ? -1 : 1);
         }
       });
 
@@ -2483,7 +2159,6 @@ create policy "Only owner can read/write own vault"
 
       document.getElementById('deckPrevBtn').addEventListener('click', () => advanceDeck(-1));
       document.getElementById('deckNextBtn').addEventListener('click', () => advanceDeck(1));
-
       document.getElementById('deckPlayPauseBtn').addEventListener('click', () => {
         deckPlaying = !deckPlaying;
         const playBtn = document.getElementById('deckPlayPauseBtn');
@@ -2494,7 +2169,6 @@ create policy "Only owner can read/write own vault"
         const frontCard = document.querySelector('.mind-float-card[data-pos="0"]');
         if (frontCard) frontCard.classList.toggle('is-paused', !deckPlaying);
       });
-
       window.addEventListener('resize', syncPerimeterSvgGeometry);
 
       document.getElementById('deckDots').addEventListener('click', e => {
@@ -2505,14 +2179,12 @@ create policy "Only owner can read/write own vault"
         renderMindDeck();
       });
 
-      // کلیک روی کارت‌های نمای لیستی
       document.getElementById('mindListContainer').addEventListener('click', e => {
         const cardEl = e.target.closest('[data-open-mind-list]');
         if (!cardEl) return;
         openMindDetail(cardEl.dataset.openMindList);
       });
 
-      // افزودن / ذخیره دغدغه
       document.getElementById('openNewMindBtn').addEventListener('click', () => openMindEditor(null));
       document.getElementById('saveMindBtn').addEventListener('click', () => {
         const title = document.getElementById('mindTitleInput').value.trim();
@@ -2545,12 +2217,11 @@ create policy "Only owner can read/write own vault"
           deckElapsedMs = 0;
           showToast('کارت جدید به ذهنِ من اضافه شد 🌿');
         }
-        persistState();
+        saveState();
         closeModal('mindEditorModal');
         renderMindSection();
       });
 
-      // اکشن‌های مودال جزئیات دغدغه
       document.getElementById('detailEditMindBtn').addEventListener('click', () => {
         const id = viewingMindId;
         closeModal('mindDetailModal');
@@ -2562,11 +2233,11 @@ create policy "Only owner can read/write own vault"
         if (idx === -1) return;
         const removed = state.mindCards.splice(idx, 1)[0];
         closeModal('mindDetailModal');
-        persistState();
+        saveState();
         renderMindSection();
         showToast(`«${removed.title}» حذف شد`, () => {
           state.mindCards.splice(idx, 0, removed);
-          persistState();
+          saveState();
           renderMindSection();
         });
       });
@@ -2579,7 +2250,7 @@ create policy "Only owner can read/write own vault"
         if (!card) return;
         if (!Array.isArray(card.notes)) card.notes = [];
         card.notes.unshift({ id: makeId(), text: txt, at: nowFaLabel() });
-        persistState();
+        saveState();
         openMindDetail(card.id);
         renderMindSection();
       });
@@ -2604,13 +2275,12 @@ create policy "Only owner can read/write own vault"
         card.resolved = !card.resolved;
         deckIndex = 0;
         deckElapsedMs = 0;
-        persistState();
+        saveState();
         closeModal('mindDetailModal');
         renderMindSection();
         showToast(card.resolved ? 'آفرین! به حل‌شده‌ها منتقل شد 🌱' : 'به دغدغه‌های فعال برگشت');
       });
 
-      // بخش کارهای من (To-Do List)
       const descBox = document.getElementById('newTodoDescInput');
       const descToggleBtn = document.getElementById('toggleNewTodoDescBtn');
       const impToggleBtn = document.getElementById('toggleNewTodoImpBtn');
@@ -2652,7 +2322,7 @@ create policy "Only owner can read/write own vault"
         descToggleBtn.classList.remove('active');
         newTodoImportant = false;
         impToggleBtn.classList.remove('active');
-        persistState();
+        saveState();
         renderTodos();
         showToast('کار جدید اضافه شد ✅');
       }
@@ -2669,7 +2339,7 @@ create policy "Only owner can read/write own vault"
         const pill = e.target.closest('[data-todo-filter]');
         if (!pill) return;
         state.todoFilter = pill.dataset.todoFilter;
-        persistState(false);
+        saveState();
         renderTodos();
       });
 
@@ -2686,7 +2356,7 @@ create policy "Only owner can read/write own vault"
         if (act === 'toggle-done') {
           const nextDone = !todo.done;
           todo.done = nextDone;
-          persistState();
+          saveState();
 
           const activeCount = state.todos.filter(t => !t.done).length;
           document.getElementById('todoNavCount').textContent = toFa(activeCount);
@@ -2705,21 +2375,21 @@ create policy "Only owner can read/write own vault"
           }
         } else if (act === 'toggle-imp') {
           todo.important = !todo.important;
-          persistState();
+          saveState();
           renderTodos();
         } else if (act === 'toggle-desc') {
           todo.expanded = !todo.expanded;
-          persistState(false);
+          saveState();
           renderTodos();
         } else if (act === 'edit') {
           openTodoEdit(todo.id);
         } else if (act === 'delete') {
           const removed = state.todos.splice(idx, 1)[0];
-          persistState();
+          saveState();
           renderTodos();
           showToast(`«${removed.title}» حذف شد`, () => {
             state.todos.splice(idx, 0, removed);
-            persistState();
+            saveState();
             renderTodos();
           });
         }
@@ -2736,211 +2406,12 @@ create policy "Only owner can read/write own vault"
         todo.title = title;
         todo.desc = document.getElementById('editTodoDesc').value.trim();
         if (todo.desc) todo.expanded = true;
-        persistState();
+        saveState();
         closeModal('todoEditModal');
         renderTodos();
         showToast('کار ویرایش شد ✓');
       });
 
-      // مودال امنیت، E2EE و Supabase
-      document.getElementById('openSecurityBtn').addEventListener('click', () => {
-        document.getElementById('sbUrlInput').value = cloudCfg.url || '';
-        document.getElementById('sbKeyInput').value = cloudCfg.anonKey || '';
-        document.getElementById('sbEmailInput').value = cloudCfg.email || '';
-        updateSyncIndicator();
-        openModal('securityModal');
-      });
-
-      document.querySelectorAll('[data-sec-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.secTab;
-          document.querySelectorAll('[data-sec-tab]').forEach(b => b.classList.toggle('active', b === btn));
-          document.getElementById('secPanelE2EE').classList.toggle('hidden', target !== 'e2ee');
-          document.getElementById('secPanelCloud').classList.toggle('hidden', target !== 'cloud');
-          document.getElementById('secPanelBackup').classList.toggle('hidden', target !== 'backup');
-        });
-      });
-
-      document.getElementById('enableE2eeBtn').addEventListener('click', async () => {
-        const pass = document.getElementById('e2eePassInput').value.trim();
-        if (pass.length < 4) {
-          showToast('رمز قفل شخصی حداقل باید ۴ کاراکتر باشه.');
-          return;
-        }
-        activePassphrase = pass;
-        document.getElementById('e2eePassInput').value = '';
-        await persistState(true);
-        updateSyncIndicator();
-        showToast('رمزنگاری AES-256-GCM فعال شد 🔐');
-      });
-
-      document.getElementById('disableE2eeBtn').addEventListener('click', async () => {
-        activePassphrase = null;
-        await persistState(true);
-        updateSyncIndicator();
-        showToast('قفل رمزنگاری برداشته شد.');
-      });
-
-      document.getElementById('testEncryptBtn').addEventListener('click', async () => {
-        const box = document.getElementById('cipherPreviewBox');
-        const pass = activePassphrase || document.getElementById('e2eePassInput').value.trim() || 'demo-secret-key';
-        try {
-          const sample = {
-            mindSample: state.mindCards[0] ? state.mindCards[0].title : 'متن نمونه',
-            todosCount: state.todos.length
-          };
-          const enc = await encryptJsonPayload(sample, pass);
-          box.textContent = JSON.stringify(enc, null, 2);
-        } catch (err) {
-          box.textContent = 'Web Crypto در این محیط در دسترس نبود.';
-        }
-      });
-
-      // قفل سریع و بازگشایی
-      document.getElementById('quickLockBtn').addEventListener('click', () => {
-        if (!activePassphrase) return;
-        activePassphrase = null;
-        document.getElementById('unlockPassInput').value = '';
-        document.getElementById('lockScreen').classList.remove('hidden');
-      });
-
-      document.getElementById('unlockAppBtn').addEventListener('click', async () => {
-        const pass = document.getElementById('unlockPassInput').value.trim();
-        if (!pass) return;
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          const env = JSON.parse(raw);
-          const decrypted = await decryptJsonPayload(env, pass);
-          activePassphrase = pass;
-          state = { ...createInitialData(), ...decrypted };
-          document.getElementById('lockScreen').classList.add('hidden');
-          renderAll();
-          showToast('خوش برگشتی! قفل با موفقیت باز شد 🌿');
-          pullFromSupabase(true);
-        } catch (err) {
-          showToast('رمز اشتباهه! دوباره امتحان کن.');
-        }
-      });
-
-      document.getElementById('unlockPassInput').addEventListener('keydown', e => {
-        if (e.key === 'Enter') document.getElementById('unlockAppBtn').click();
-      });
-
-      // ورود / ثبت‌نام Supabase
-      async function handleSupabaseAuth(mode) {
-        const url = document.getElementById('sbUrlInput').value.trim();
-        const key = document.getElementById('sbKeyInput').value.trim();
-        const email = document.getElementById('sbEmailInput').value.trim();
-        const password = document.getElementById('sbPassInput').value;
-        if (!url || !key || !email || !password) {
-          showToast('همه فیلدهای اتصال و ایمیل/رمز رو پر کن.');
-          return;
-        }
-        cloudCfg.url = getCleanSupabaseOrigin(url);
-        cloudCfg.anonKey = key;
-        cloudCfg.email = email;
-        saveCloudConfig();
-
-        try {
-          if (mode === 'signin') {
-            const data = await supabaseAuthRequest('token?grant_type=password', { email, password });
-            cloudCfg.accessToken = data.access_token;
-            cloudCfg.refreshToken = data.refresh_token || '';
-            cloudCfg.userId = data.user && data.user.id ? data.user.id : '';
-            saveCloudConfig();
-            updateSyncIndicator();
-            await pullFromSupabase();
-          } else {
-            const data = await supabaseAuthRequest('signup', { email, password });
-            if (data.access_token && data.user) {
-              cloudCfg.accessToken = data.access_token;
-              cloudCfg.refreshToken = data.refresh_token || '';
-              cloudCfg.userId = data.user.id;
-              saveCloudConfig();
-              updateSyncIndicator();
-              await pushToSupabase(false);
-            } else {
-              showToast('ثبت‌نام انجام شد! اگه تأیید ایمیل روشنه، ایمیلت رو تایید کن و وارد شو.');
-            }
-          }
-        } catch (err) {
-          showToast(`خطا: ${err.message}`);
-        }
-      }
-
-      document.getElementById('sbSignInBtn').addEventListener('click', () => handleSupabaseAuth('signin'));
-      document.getElementById('sbSignUpBtn').addEventListener('click', () => handleSupabaseAuth('signup'));
-      document.getElementById('sbSyncNowBtn').addEventListener('click', () => pullFromSupabase(false));
-      document.getElementById('sbSignOutBtn').addEventListener('click', () => {
-        cloudCfg.accessToken = '';
-        cloudCfg.refreshToken = '';
-        cloudCfg.userId = '';
-        saveCloudConfig();
-        updateSyncIndicator();
-        showToast('از حساب ابری خارج شدی (دیتاهای محلی سر جاشون هستن).');
-      });
-
-      // بکاپ و کپی SQL
-      document.getElementById('exportBackupBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify({ app: 'zehnyar', version: 1, data: state }, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'zehnyar-backup.json';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('فایل بکاپ دانلود شد 💾');
-      });
-
-      document.getElementById('importBackupBtn').addEventListener('click', () => {
-        document.getElementById('backupFileInput').click();
-      });
-
-      document.getElementById('backupFileInput').addEventListener('change', e => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || ''));
-            const imp = parsed && parsed.data ? parsed.data : parsed;
-            if (!imp || !Array.isArray(imp.mindCards)) {
-              showToast('فایل بکاپ معتبر ذهن‌یار نیست.');
-              return;
-            }
-            state = { ...createInitialData(), ...imp };
-            persistState();
-            renderAll();
-            closeModal('securityModal');
-            showToast('اطلاعات با موفقیت بازیابی شد ✨');
-          } catch (err) {
-            showToast('خطا در خواندن فایل JSON.');
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
-      });
-
-      document.getElementById('copySqlBtn').addEventListener('click', () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(SUPABASE_SQL_SNIPPET).then(() => showToast('کد SQL کپی شد ✓')).catch(fallbackCopy);
-        } else {
-          fallbackCopy();
-        }
-        function fallbackCopy() {
-          const ta = document.createElement('textarea');
-          ta.value = SUPABASE_SQL_SNIPPET;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast('کد SQL کپی شد ✓');
-        }
-      });
-
-      // بستن مودال‌ها
       document.querySelectorAll('[data-close-modal]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
       });
@@ -2959,7 +2430,7 @@ create policy "Only owner can read/write own vault"
     }
 
     /* =====================================================================
-       ۸. راه‌اندازی PWA Manifest و Service Worker
+       ۶. راه‌اندازی PWA و Service Worker برای اجرای ۱۰۰٪ آفلاین
        ===================================================================== */
     function setupPwa() {
       try {
@@ -2992,32 +2463,11 @@ create policy "Only owner can read/write own vault"
       } catch (e) {}
     }
 
-    /* =====================================================================
-       ۹. شروع برنامه
-       ===================================================================== */
     setupPwa();
-    const needsUnlock = loadInitialState();
+    loadState();
     bindEvents();
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && document.getElementById('lockScreen').classList.contains('hidden')) {
-        pullFromSupabase(true);
-      }
-    });
-    window.addEventListener('focus', () => {
-      if (document.getElementById('lockScreen').classList.contains('hidden')) {
-        pullFromSupabase(true);
-      }
-    });
-
-    if (needsUnlock) {
-      applyTheme();
-      document.getElementById('lockScreen').classList.remove('hidden');
-    } else {
-      renderAll();
-      pullFromSupabase(true);
-    }
+    renderAll();
     startDeckTicker();
-    startAutoCloudPull();
   </script>
 </body>
 </html>
