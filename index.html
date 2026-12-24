@@ -49,6 +49,24 @@
       --sky: #0284C7;
       --sky-soft: #E0F2FE;
 
+      --prio-1: #D97706;
+      --prio-1-strong: #B45309;
+      --prio-1-soft: #FEF3C7;
+      --prio-1-bg: rgba(217, 119, 6, 0.05);
+      --prio-1-border: rgba(217, 119, 6, 0.45);
+
+      --prio-2: #EA580C;
+      --prio-2-strong: #C2410C;
+      --prio-2-soft: #FFEDD5;
+      --prio-2-bg: rgba(234, 88, 12, 0.08);
+      --prio-2-border: rgba(234, 88, 12, 0.52);
+
+      --prio-3: #E11D48;
+      --prio-3-strong: #BE123C;
+      --prio-3-soft: #FFE4E6;
+      --prio-3-bg: rgba(225, 29, 72, 0.11);
+      --prio-3-border: rgba(225, 29, 72, 0.62);
+
       --shadow-sm: 0 4px 14px rgba(24, 62, 48, 0.06);
       --shadow-md: 0 14px 34px rgba(24, 62, 48, 0.11);
       --shadow-deck: 0 18px 42px rgba(24, 62, 48, 0.14);
@@ -90,6 +108,24 @@
       --rose-border: rgba(251, 113, 133, 0.32);
       --sky: #38BDF8;
       --sky-soft: rgba(56, 189, 248, 0.16);
+
+      --prio-1: #FBBF24;
+      --prio-1-strong: #FCD34D;
+      --prio-1-soft: rgba(251, 191, 36, 0.16);
+      --prio-1-bg: rgba(251, 191, 36, 0.07);
+      --prio-1-border: rgba(251, 191, 36, 0.46);
+
+      --prio-2: #FB923C;
+      --prio-2-strong: #FDBA74;
+      --prio-2-soft: rgba(251, 146, 60, 0.18);
+      --prio-2-bg: rgba(251, 146, 60, 0.11);
+      --prio-2-border: rgba(251, 146, 60, 0.56);
+
+      --prio-3: #FB7185;
+      --prio-3-strong: #FDA4AF;
+      --prio-3-soft: rgba(251, 113, 133, 0.22);
+      --prio-3-bg: rgba(251, 113, 133, 0.15);
+      --prio-3-border: rgba(251, 113, 133, 0.68);
 
       --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.26);
       --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.38);
@@ -771,9 +807,73 @@
     }
 
     .prio-toggle.active {
-      background: var(--amber-soft);
-      border-color: var(--amber);
-      color: var(--amber-strong);
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-strong);
+    }
+
+    .prio-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .prio-pill {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .prio-pill[data-prio="important"].active {
+      background: var(--prio-1-soft);
+      border-color: var(--prio-1);
+      color: var(--prio-1-strong);
+    }
+
+    .prio-pill[data-prio="very_important"].active {
+      background: var(--prio-2-soft);
+      border-color: var(--prio-2);
+      color: var(--prio-2-strong);
+    }
+
+    .prio-pill[data-prio="urgent"].active {
+      background: var(--prio-3);
+      border-color: var(--prio-3);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
+    }
+
+    .prio-pill[data-prio="none"].active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-strong);
+    }
+
+    .filter-pill[data-todo-filter="urgent"].active {
+      background: var(--prio-3-soft);
+      border-color: var(--prio-3);
+      color: var(--prio-3-strong);
+    }
+
+    .filter-pill[data-todo-filter="very_important"].active {
+      background: var(--prio-2-soft);
+      border-color: var(--prio-2);
+      color: var(--prio-2-strong);
+    }
+
+    .filter-pill[data-todo-filter="important"].active {
+      background: var(--prio-1-soft);
+      border-color: var(--prio-1);
+      color: var(--prio-1-strong);
     }
 
     .todo-card {
@@ -788,9 +888,59 @@
                   transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .todo-card.is-important:not(.is-done) {
-      border-color: rgba(217, 119, 6, 0.48);
-      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.08), var(--shadow-sm);
+    /* سطح ۱: مهم (کهربایی گرم) */
+    .todo-card.prio-important:not(.is-done) {
+      border-color: var(--prio-1-border);
+      border-right: 4px solid var(--prio-1);
+      background: linear-gradient(270deg, var(--prio-1-bg) 0%, var(--surface) 44%);
+      box-shadow: 0 3px 14px rgba(217, 119, 6, 0.08);
+    }
+
+    .todo-card.prio-important:not(.is-done) .todo-check {
+      border-color: var(--prio-1);
+    }
+
+    /* سطح ۲: خیلی مهم (نارنجی مرجانی پررنگ) */
+    .todo-card.prio-very_important:not(.is-done) {
+      border-color: var(--prio-2-border);
+      border-right: 4.5px solid var(--prio-2);
+      background: linear-gradient(270deg, var(--prio-2-bg) 0%, var(--surface) 50%);
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.12);
+    }
+
+    .todo-card.prio-very_important:not(.is-done) .todo-check {
+      border-color: var(--prio-2);
+    }
+
+    /* سطح ۳: همین الان انجام بده! (قرمز یاقوتی با حس فوریت بالا) */
+    .todo-card.prio-urgent:not(.is-done) {
+      border-color: var(--prio-3-border);
+      border-right: 5.5px solid var(--prio-3);
+      background: linear-gradient(270deg, var(--prio-3-bg) 0%, var(--surface) 58%);
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.16);
+    }
+
+    .todo-card.prio-urgent:not(.is-done) .todo-check {
+      border-color: var(--prio-3);
+    }
+
+    .todo-card.prio-urgent:not(.is-done) .todo-title {
+      font-weight: 800;
+    }
+
+    @keyframes urgentPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
+    .urgent-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: inline-block;
+      margin-left: 2px;
+      animation: urgentPulse 1.5s ease-in-out infinite;
     }
 
     .todo-card.is-done {
@@ -893,10 +1043,40 @@
       border: 1px solid var(--border);
     }
 
-    .mini-badge.imp {
-      background: var(--amber-soft);
-      color: var(--amber-strong);
-      border-color: rgba(217, 119, 6, 0.35);
+    .mini-badge.prio-important {
+      background: var(--prio-1-soft);
+      color: var(--prio-1-strong);
+      border-color: var(--prio-1-border);
+    }
+
+    .mini-badge.prio-very_important {
+      background: var(--prio-2-soft);
+      color: var(--prio-2-strong);
+      border-color: var(--prio-2-border);
+    }
+
+    .mini-badge.prio-urgent {
+      background: var(--prio-3);
+      color: #FFFFFF;
+      border-color: var(--prio-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-icon-btn.prio-btn-important {
+      background: var(--prio-1-soft);
+      color: var(--prio-1-strong);
+    }
+
+    .mini-icon-btn.prio-btn-very_important {
+      background: var(--prio-2-soft);
+      color: var(--prio-2-strong);
+    }
+
+    .mini-icon-btn.prio-btn-urgent {
+      background: var(--prio-3-soft);
+      color: var(--prio-3-strong);
     }
 
     .mini-badge.linked {
@@ -1360,18 +1540,23 @@
       <div class="todo-add-box">
         <input type="text" class="text-input" id="newTodoTitleInput" placeholder="چه کاری رو می‌خوای انجام بدی؟" autocomplete="off" />
         <textarea class="text-area hidden" id="newTodoDescInput" placeholder="شرح کار (جزئیات، نکات، مراحل یا لینک...)"></textarea>
+        <div class="prio-picker" id="newTodoPrioPicker" aria-label="انتخاب اولویت کار">
+          <button type="button" class="prio-pill" data-prio="important">🔥 مهم</button>
+          <button type="button" class="prio-pill" data-prio="very_important">🚨 خیلی مهم</button>
+          <button type="button" class="prio-pill" data-prio="urgent">⚡ همین الان انجام بده!</button>
+        </div>
         <div class="todo-add-footer">
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="prio-toggle" id="toggleNewTodoDescBtn">📝 شرح کار</button>
-            <button type="button" class="prio-toggle" id="toggleNewTodoImpBtn">🔥 مهم</button>
-          </div>
+          <button type="button" class="prio-toggle" id="toggleNewTodoDescBtn">📝 شرح کار</button>
           <button type="button" class="btn-primary" id="addTodoBtn">+ افزودن کار</button>
         </div>
       </div>
 
       <div class="filter-pills" id="todoFilterPills">
         <button type="button" class="filter-pill active" data-todo-filter="active">در جریان</button>
-        <button type="button" class="filter-pill" data-todo-filter="important">🔥 مهم‌ها</button>
+        <button type="button" class="filter-pill" data-todo-filter="urgent">⚡ همین الان</button>
+        <button type="button" class="filter-pill" data-todo-filter="very_important">🚨 خیلی مهم</button>
+        <button type="button" class="filter-pill" data-todo-filter="important">🔥 مهم</button>
+        <button type="button" class="filter-pill" data-todo-filter="prioritized">اولویت‌دارها</button>
         <button type="button" class="filter-pill" data-todo-filter="done">انجام‌شده</button>
         <button type="button" class="filter-pill" data-todo-filter="all">همه</button>
       </div>
@@ -1471,6 +1656,15 @@
         <input type="text" class="text-input" id="editTodoTitle" autocomplete="off" />
       </div>
       <div class="field-group">
+        <label class="field-label">سطح اولویت</label>
+        <div class="prio-picker" id="editTodoPrioPicker">
+          <button type="button" class="prio-pill" data-prio="none">عادی</button>
+          <button type="button" class="prio-pill" data-prio="important">🔥 مهم</button>
+          <button type="button" class="prio-pill" data-prio="very_important">🚨 خیلی مهم</button>
+          <button type="button" class="prio-pill" data-prio="urgent">⚡ همین الان انجام بده!</button>
+        </div>
+      </div>
+      <div class="field-group">
         <label class="field-label" for="editTodoDesc">شرح کار</label>
         <textarea class="text-area" id="editTodoDesc" style="min-height: 110px;" placeholder="توضیحات و جزئیات کار..."></textarea>
       </div>
@@ -1525,6 +1719,32 @@
       idea: { label: '💡 ایده و یادداشت', cls: 'tag-idea' }
     };
 
+    const PRIORITY_ORDER = ['none', 'important', 'very_important', 'urgent'];
+    const PRIORITY_META = {
+      none: { rank: 0, label: 'عادی', short: 'عادی', icon: '🏷️' },
+      important: { rank: 1, label: '🔥 مهم', short: 'مهم', icon: '🔥' },
+      very_important: { rank: 2, label: '🚨 خیلی مهم', short: 'خیلی مهم', icon: '🚨' },
+      urgent: { rank: 3, label: '⚡ همین الان انجام بده!', short: 'همین الان انجام بده!', icon: '⚡' }
+    };
+
+    function getTodoPriority(todo) {
+      if (todo && PRIORITY_META[todo.priority]) return todo.priority;
+      if (todo && todo.important) return 'important';
+      return 'none';
+    }
+
+    function normalizeTodos(list) {
+      if (!Array.isArray(list)) return [];
+      return list.map(t => {
+        const prio = getTodoPriority(t);
+        return {
+          ...t,
+          priority: prio,
+          important: prio !== 'none'
+        };
+      });
+    }
+
     const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
     function toFa(val) {
       return String(val).replace(/\d/g, d => FA_DIGITS[Number(d)]);
@@ -1557,7 +1777,7 @@
        ===================================================================== */
     function createInitialData() {
       return {
-        version: 1,
+        version: 2,
         theme: 'light',
         activeTab: 'mind',
         mindView: 'deck',
@@ -1591,6 +1811,7 @@
             id: makeId(),
             title: 'پیاده‌روی ۲۰ دقیقه‌ای بدون هدفون',
             desc: 'فقط برای خالی کردن ذهن و فاصله گرفتن از صفحه نمایش.',
+            priority: 'none',
             important: false,
             done: false,
             expanded: false,
@@ -1615,7 +1836,8 @@
     let editingMindId = null;
     let viewingMindId = null;
     let editingTodoId = null;
-    let newTodoImportant = false;
+    let newTodoPriority = 'none';
+    let editTodoPriority = 'none';
     let toastTimer = null;
     let undoCallback = null;
 
@@ -1635,7 +1857,7 @@
               ...createInitialData(),
               ...parsed,
               mindCards: Array.isArray(parsed.mindCards) ? parsed.mindCards : [],
-              todos: Array.isArray(parsed.todos) ? parsed.todos : []
+              todos: normalizeTodos(parsed.todos)
             };
           }
         } else {
@@ -1864,12 +2086,23 @@
         btn.classList.toggle('active', btn.dataset.todoFilter === state.todoFilter);
       });
 
-      const filtered = allTodos.filter(t => {
-        if (state.todoFilter === 'active') return !t.done;
-        if (state.todoFilter === 'important') return !t.done && !!t.important;
-        if (state.todoFilter === 'done') return !!t.done;
-        return true;
-      });
+      const filtered = allTodos
+        .map((todo, originalIdx) => ({ todo, originalIdx, prio: getTodoPriority(todo) }))
+        .filter(({ todo, prio }) => {
+          if (state.todoFilter === 'active') return !todo.done;
+          if (state.todoFilter === 'urgent') return !todo.done && prio === 'urgent';
+          if (state.todoFilter === 'very_important') return !todo.done && prio === 'very_important';
+          if (state.todoFilter === 'important') return !todo.done && prio === 'important';
+          if (state.todoFilter === 'prioritized') return !todo.done && prio !== 'none';
+          if (state.todoFilter === 'done') return !!todo.done;
+          return true;
+        })
+        .sort((a, b) => {
+          if (!!a.todo.done !== !!b.todo.done) return a.todo.done ? 1 : -1;
+          const rankDiff = PRIORITY_META[b.prio].rank - PRIORITY_META[a.prio].rank;
+          if (rankDiff !== 0) return rankDiff;
+          return a.originalIdx - b.originalIdx;
+        });
 
       const container = document.getElementById('todoListContainer');
       if (!filtered.length) {
@@ -1877,24 +2110,32 @@
         return;
       }
 
-      container.innerHTML = filtered.map(todo => {
+      container.innerHTML = filtered.map(({ todo, prio }) => {
         const hasDesc = !!(todo.desc && todo.desc.trim());
+        const meta = PRIORITY_META[prio];
+        const prioCardCls = prio !== 'none' ? `prio-${prio}` : '';
+        const prioBtnCls = prio !== 'none' ? `prio-btn-${prio}` : '';
+        const prioBadgeHtml = prio !== 'none' && !todo.done
+          ? (prio === 'urgent'
+              ? `<span class="mini-badge prio-urgent"><span class="urgent-dot" aria-hidden="true"></span>${meta.label}</span>`
+              : `<span class="mini-badge prio-${prio}">${meta.label}</span>`)
+          : '';
         return `
-          <article class="todo-card ${todo.important ? 'is-important' : ''} ${todo.done ? 'is-done' : ''}" data-todo-id="${todo.id}">
+          <article class="todo-card ${prioCardCls} ${todo.done ? 'is-done' : ''}" data-todo-id="${todo.id}">
             <div class="todo-top">
               <div class="todo-main">
                 <button type="button" class="todo-check" data-todo-action="toggle-done" aria-label="تیک انجام شد">✓</button>
                 <div class="todo-title-wrap">
                   <div class="todo-title"><span class="todo-title-text">${escapeHtml(todo.title)}</span></div>
                   <div class="todo-badges">
-                    ${todo.important && !todo.done ? '<span class="mini-badge imp">🔥 مهم</span>' : ''}
+                    ${prioBadgeHtml}
                     ${todo.fromMindTitle ? `<span class="mini-badge linked">💭 از: ${escapeHtml(todo.fromMindTitle)}</span>` : ''}
                     ${hasDesc ? `<button type="button" class="mini-badge" data-todo-action="toggle-desc">${todo.expanded ? '▲ بستن شرح' : '📝 مشاهده شرح کار'}</button>` : ''}
                   </div>
                 </div>
               </div>
               <div class="todo-actions">
-                <button type="button" class="mini-icon-btn" data-todo-action="toggle-imp" title="تغییر اهمیت">🔥</button>
+                <button type="button" class="mini-icon-btn ${prioBtnCls}" data-todo-action="cycle-prio" title="تغییر اولویت (${meta.short})">${meta.icon}</button>
                 <button type="button" class="mini-icon-btn" data-todo-action="edit" title="ویرایش">✏️</button>
                 <button type="button" class="mini-icon-btn danger" data-todo-action="delete" title="حذف">🗑️</button>
               </div>
@@ -2001,6 +2242,7 @@
         id: makeId(),
         title: `اقدام برای: ${card.title}`,
         desc: card.body ? `مربوط به دغدغه «${card.title}»:\n${card.body}` : '',
+        priority: 'important',
         important: true,
         done: false,
         expanded: true,
@@ -2012,12 +2254,22 @@
       showToast('به «کارهای من» اضافه شد ⚡');
     }
 
+    function syncPrioPickerUI(containerId, activePrio) {
+      const wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      wrap.querySelectorAll('[data-prio]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.prio === activePrio);
+      });
+    }
+
     function openTodoEdit(todoId) {
       const todo = state.todos.find(t => t.id === todoId);
       if (!todo) return;
       editingTodoId = todoId;
+      editTodoPriority = getTodoPriority(todo);
       document.getElementById('editTodoTitle').value = todo.title;
       document.getElementById('editTodoDesc').value = todo.desc || '';
+      syncPrioPickerUI('editTodoPrioPicker', editTodoPriority);
       openModal('todoEditModal');
     }
 
@@ -2030,7 +2282,7 @@
       const payload = {
         app: 'zehnyar',
         mode: 'local',
-        version: 1,
+        version: 2,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -2061,7 +2313,7 @@
             ...createInitialData(),
             ...imp,
             mindCards: Array.isArray(imp.mindCards) ? imp.mindCards : [],
-            todos: Array.isArray(imp.todos) ? imp.todos : []
+            todos: normalizeTodos(imp.todos)
           };
           saveState();
           renderAll();
@@ -2283,7 +2535,6 @@
 
       const descBox = document.getElementById('newTodoDescInput');
       const descToggleBtn = document.getElementById('toggleNewTodoDescBtn');
-      const impToggleBtn = document.getElementById('toggleNewTodoImpBtn');
 
       descToggleBtn.addEventListener('click', () => {
         const isOpen = !descBox.classList.contains('hidden');
@@ -2292,9 +2543,19 @@
         if (!isOpen) descBox.focus();
       });
 
-      impToggleBtn.addEventListener('click', () => {
-        newTodoImportant = !newTodoImportant;
-        impToggleBtn.classList.toggle('active', newTodoImportant);
+      document.getElementById('newTodoPrioPicker').addEventListener('click', e => {
+        const btn = e.target.closest('[data-prio]');
+        if (!btn) return;
+        const chosen = btn.dataset.prio;
+        newTodoPriority = (newTodoPriority === chosen) ? 'none' : chosen;
+        syncPrioPickerUI('newTodoPrioPicker', newTodoPriority);
+      });
+
+      document.getElementById('editTodoPrioPicker').addEventListener('click', e => {
+        const btn = e.target.closest('[data-prio]');
+        if (!btn) return;
+        editTodoPriority = btn.dataset.prio;
+        syncPrioPickerUI('editTodoPrioPicker', editTodoPriority);
       });
 
       function submitNewTodo() {
@@ -2310,7 +2571,8 @@
           id: makeId(),
           title,
           desc,
-          important: newTodoImportant,
+          priority: newTodoPriority,
+          important: newTodoPriority !== 'none',
           done: false,
           expanded: !!desc,
           fromMindTitle: '',
@@ -2320,8 +2582,8 @@
         descBox.value = '';
         descBox.classList.add('hidden');
         descToggleBtn.classList.remove('active');
-        newTodoImportant = false;
-        impToggleBtn.classList.remove('active');
+        newTodoPriority = 'none';
+        syncPrioPickerUI('newTodoPrioPicker', 'none');
         saveState();
         renderTodos();
         showToast('کار جدید اضافه شد ✅');
@@ -2363,8 +2625,9 @@
           document.getElementById('todoSummaryText').textContent = `${toFa(activeCount)} کار در جریان`;
 
           card.classList.toggle('is-done', nextDone);
+          const activeFilters = ['active', 'important', 'very_important', 'urgent', 'prioritized'];
           const willFilterOut =
-            (nextDone && (state.todoFilter === 'active' || state.todoFilter === 'important')) ||
+            (nextDone && activeFilters.includes(state.todoFilter)) ||
             (!nextDone && state.todoFilter === 'done');
 
           if (willFilterOut) {
@@ -2373,10 +2636,14 @@
           } else {
             setTimeout(() => renderTodos(), 460);
           }
-        } else if (act === 'toggle-imp') {
-          todo.important = !todo.important;
+        } else if (act === 'cycle-prio') {
+          const cur = getTodoPriority(todo);
+          const next = PRIORITY_ORDER[(PRIORITY_ORDER.indexOf(cur) + 1) % PRIORITY_ORDER.length];
+          todo.priority = next;
+          todo.important = next !== 'none';
           saveState();
           renderTodos();
+          showToast(`اولویت روی «${PRIORITY_META[next].label}» تنظیم شد`);
         } else if (act === 'toggle-desc') {
           todo.expanded = !todo.expanded;
           saveState();
@@ -2405,6 +2672,8 @@
         }
         todo.title = title;
         todo.desc = document.getElementById('editTodoDesc').value.trim();
+        todo.priority = editTodoPriority;
+        todo.important = editTodoPriority !== 'none';
         if (todo.desc) todo.expanded = true;
         saveState();
         closeModal('todoEditModal');
