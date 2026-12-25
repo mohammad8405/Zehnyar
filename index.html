@@ -1079,6 +1079,43 @@
       color: var(--prio-3-strong);
     }
 
+    .todo-prio-tray {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeTray 0.18s ease;
+    }
+
+    @keyframes fadeTray {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .todo-prio-tray-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .todo-prio-done-btn {
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
     .mini-badge.linked {
       background: var(--sage-soft);
       color: var(--sage-strong);
@@ -1838,6 +1875,8 @@
     let editingTodoId = null;
     let newTodoPriority = 'none';
     let editTodoPriority = 'none';
+    let openPrioMenuTodoId = null;
+    let frozenTodoOrderIds = null;
     let toastTimer = null;
     let undoCallback = null;
 
@@ -2086,9 +2125,13 @@
         btn.classList.toggle('active', btn.dataset.todoFilter === state.todoFilter);
       });
 
+      const hasFrozen = !!(openPrioMenuTodoId && Array.isArray(frozenTodoOrderIds));
+      const frozenRank = hasFrozen ? new Map(frozenTodoOrderIds.map((id, i) => [id, i])) : null;
+
       const filtered = allTodos
         .map((todo, originalIdx) => ({ todo, originalIdx, prio: getTodoPriority(todo) }))
         .filter(({ todo, prio }) => {
+          if (hasFrozen && todo.id === openPrioMenuTodoId) return true;
           if (state.todoFilter === 'active') return !todo.done;
           if (state.todoFilter === 'urgent') return !todo.done && prio === 'urgent';
           if (state.todoFilter === 'very_important') return !todo.done && prio === 'very_important';
@@ -2098,6 +2141,11 @@
           return true;
         })
         .sort((a, b) => {
+          if (frozenRank) {
+            const fa = frozenRank.has(a.todo.id) ? frozenRank.get(a.todo.id) : 99999 + a.originalIdx;
+            const fb = frozenRank.has(b.todo.id) ? frozenRank.get(b.todo.id) : 99999 + b.originalIdx;
+            return fa - fb;
+          }
           if (!!a.todo.done !== !!b.todo.done) return a.todo.done ? 1 : -1;
           const rankDiff = PRIORITY_META[b.prio].rank - PRIORITY_META[a.prio].rank;
           if (rankDiff !== 0) return rankDiff;
@@ -2135,11 +2183,25 @@
                 </div>
               </div>
               <div class="todo-actions">
-                <button type="button" class="mini-icon-btn ${prioBtnCls}" data-todo-action="cycle-prio" title="تغییر اولویت (${meta.short})">${meta.icon}</button>
+                <button type="button" class="mini-icon-btn ${prioBtnCls}" data-todo-action="toggle-prio-menu" title="انتخاب اولویت (${meta.short})">${meta.icon}</button>
                 <button type="button" class="mini-icon-btn" data-todo-action="edit" title="ویرایش">✏️</button>
                 <button type="button" class="mini-icon-btn danger" data-todo-action="delete" title="حذف">🗑️</button>
               </div>
             </div>
+            ${openPrioMenuTodoId === todo.id ? `
+              <div class="todo-prio-tray" role="group" aria-label="انتخاب سطح اولویت">
+                <div class="todo-prio-tray-head">
+                  <span>اولویت رو انتخاب کن (کارت تا تأیید جابه‌جا نمی‌شه):</span>
+                  <button type="button" class="todo-prio-done-btn" data-todo-action="close-prio-menu">✓ ثبت و مرتب‌سازی</button>
+                </div>
+                <div class="prio-picker">
+                  <button type="button" class="prio-pill ${prio === 'none' ? 'active' : ''}" data-todo-action="set-prio" data-prio="none">عادی</button>
+                  <button type="button" class="prio-pill ${prio === 'important' ? 'active' : ''}" data-todo-action="set-prio" data-prio="important">🔥 مهم</button>
+                  <button type="button" class="prio-pill ${prio === 'very_important' ? 'active' : ''}" data-todo-action="set-prio" data-prio="very_important">🚨 خیلی مهم</button>
+                  <button type="button" class="prio-pill ${prio === 'urgent' ? 'active' : ''}" data-todo-action="set-prio" data-prio="urgent">⚡ همین الان انجام بده!</button>
+                </div>
+              </div>
+            ` : ''}
             ${hasDesc && todo.expanded ? `<div class="todo-desc-box">${escapeHtml(todo.desc)}</div>` : ''}
           </article>
         `;
@@ -2600,9 +2662,21 @@
       document.getElementById('todoFilterPills').addEventListener('click', e => {
         const pill = e.target.closest('[data-todo-filter]');
         if (!pill) return;
+        openPrioMenuTodoId = null;
+        frozenTodoOrderIds = null;
         state.todoFilter = pill.dataset.todoFilter;
         saveState();
         renderTodos();
+      });
+
+      document.addEventListener('click', e => {
+        if (!openPrioMenuTodoId) return;
+        const insideOpenCard = e.target.closest(`.todo-card[data-todo-id="${openPrioMenuTodoId}"]`);
+        if (!insideOpenCard) {
+          openPrioMenuTodoId = null;
+          frozenTodoOrderIds = null;
+          renderTodos();
+        }
       });
 
       document.getElementById('todoListContainer').addEventListener('click', e => {
@@ -2636,14 +2710,29 @@
           } else {
             setTimeout(() => renderTodos(), 460);
           }
-        } else if (act === 'cycle-prio') {
-          const cur = getTodoPriority(todo);
-          const next = PRIORITY_ORDER[(PRIORITY_ORDER.indexOf(cur) + 1) % PRIORITY_ORDER.length];
-          todo.priority = next;
-          todo.important = next !== 'none';
-          saveState();
+        } else if (act === 'toggle-prio-menu') {
+          if (openPrioMenuTodoId === todo.id) {
+            openPrioMenuTodoId = null;
+            frozenTodoOrderIds = null;
+          } else {
+            const visibleCards = Array.from(document.querySelectorAll('#todoListContainer .todo-card'));
+            frozenTodoOrderIds = visibleCards.map(el => el.dataset.todoId);
+            openPrioMenuTodoId = todo.id;
+          }
           renderTodos();
-          showToast(`اولویت روی «${PRIORITY_META[next].label}» تنظیم شد`);
+        } else if (act === 'set-prio') {
+          const chosen = btn.dataset.prio;
+          if (PRIORITY_META[chosen]) {
+            todo.priority = chosen;
+            todo.important = chosen !== 'none';
+            saveState();
+            renderTodos();
+          }
+        } else if (act === 'close-prio-menu') {
+          openPrioMenuTodoId = null;
+          frozenTodoOrderIds = null;
+          renderTodos();
+          showToast('اولویت ثبت و لیست مرتب شد ✓');
         } else if (act === 'toggle-desc') {
           todo.expanded = !todo.expanded;
           saveState();
