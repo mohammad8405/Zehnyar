@@ -344,7 +344,84 @@
       white-space: nowrap;
     }
 
+    .sliding-group {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .sliding-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      border-radius: 11px;
+      background: var(--sage-soft);
+      border: 1px solid rgba(46, 125, 99, 0.22);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.26s ease,
+                  border-color 0.26s ease,
+                  box-shadow 0.26s ease,
+                  opacity 0.2s ease;
+      will-change: transform, width, height;
+    }
+
+    .sliding-pill.no-anim {
+      transition: none !important;
+    }
+
+    .sliding-pill.tone-nav {
+      border-radius: 16px;
+      background: var(--sage-soft);
+      border-color: rgba(46, 125, 99, 0.18);
+    }
+
+    .sliding-pill.tone-filter {
+      border-radius: 999px;
+      background: var(--sage-soft);
+      border-color: var(--sage);
+    }
+
+    .sliding-pill.tone-amber {
+      background: var(--prio-1-soft);
+      border-color: var(--prio-1);
+    }
+
+    .sliding-pill.tone-orange {
+      background: var(--prio-2-soft);
+      border-color: var(--prio-2);
+    }
+
+    .sliding-pill.tone-crimson {
+      background: var(--prio-3);
+      border-color: var(--prio-3);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.26);
+    }
+
+    .sliding-pill.tone-crimson-soft {
+      border-radius: 999px;
+      background: var(--prio-3-soft);
+      border-color: var(--prio-3);
+    }
+
+    .sliding-pill.tone-orange-soft {
+      border-radius: 999px;
+      background: var(--prio-2-soft);
+      border-color: var(--prio-2);
+    }
+
+    .sliding-pill.tone-amber-soft {
+      border-radius: 999px;
+      background: var(--prio-1-soft);
+      border-color: var(--prio-1);
+    }
+
     .segmented-switch {
+      position: relative;
       display: inline-flex;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -355,6 +432,8 @@
     }
 
     .seg-btn {
+      position: relative;
+      z-index: 1;
       padding: 6px 11px;
       border-radius: 10px;
       font-size: 12px;
@@ -363,11 +442,84 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      background: transparent;
+      transition: color 0.22s ease, transform 0.14s ease;
     }
 
     .seg-btn.active {
-      background: var(--sage-soft);
       color: var(--sage-strong);
+    }
+
+    /* انیمیشن ورود نرم تب‌ها، ورود/خروج ردیف‌ها و کشوهای CSS Grid */
+    .tab-animate-in {
+      animation: tabFadeSlide 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes tabFadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .collapsible-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.24s ease,
+                  margin-top 0.26s ease;
+    }
+
+    .collapsible-wrap.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .collapsible-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .row-enter {
+      animation: rowSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes rowSlideIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.975); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .row-exit-delete {
+      overflow: hidden !important;
+      pointer-events: none !important;
+      transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.4, 0, 1, 1), max-height 0.28s ease, margin 0.28s ease, padding 0.28s ease !important;
+      opacity: 0 !important;
+      transform: translateX(18px) scale(0.95) !important;
+      max-height: 0 !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      border-width: 0 !important;
+    }
+
+    .prio-pop {
+      animation: prioPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes prioPop {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    .theme-spin {
+      animation: themeSpin 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes themeSpin {
+      0%   { transform: rotate(-70deg) scale(0.8); }
+      60%  { transform: rotate(12deg) scale(1.1); }
+      100% { transform: rotate(0deg) scale(1); }
     }
 
     /* =====================================================================
@@ -678,6 +830,7 @@
        نمای لیستی کارت‌های دغدغه
        ===================================================================== */
     .filter-pills {
+      position: relative;
       display: flex;
       gap: 6px;
       margin-bottom: 12px;
@@ -685,6 +838,8 @@
     }
 
     .filter-pill {
+      position: relative;
+      z-index: 1;
       padding: 6px 12px;
       border-radius: 999px;
       background: var(--surface);
@@ -692,11 +847,12 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
+      transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease, transform 0.14s ease;
     }
 
     .filter-pill.active {
-      background: var(--sage-soft);
-      border-color: var(--sage);
+      background: transparent;
+      border-color: transparent;
       color: var(--sage-strong);
     }
 
@@ -859,20 +1015,20 @@
     }
 
     .filter-pill[data-todo-filter="urgent"].active {
-      background: var(--prio-3-soft);
-      border-color: var(--prio-3);
+      background: transparent;
+      border-color: transparent;
       color: var(--prio-3-strong);
     }
 
     .filter-pill[data-todo-filter="very_important"].active {
-      background: var(--prio-2-soft);
-      border-color: var(--prio-2);
+      background: transparent;
+      border-color: transparent;
       color: var(--prio-2-strong);
     }
 
     .filter-pill[data-todo-filter="important"].active {
-      background: var(--prio-1-soft);
-      border-color: var(--prio-1);
+      background: transparent;
+      border-color: transparent;
       color: var(--prio-1-strong);
     }
 
@@ -1306,6 +1462,7 @@
     }
 
     .bottom-nav-inner {
+      position: relative;
       width: 100%;
       max-width: 520px;
       background: var(--surface-elevated);
@@ -1321,6 +1478,8 @@
     }
 
     .nav-tab {
+      position: relative;
+      z-index: 1;
       height: 52px;
       border-radius: 16px;
       display: flex;
@@ -1330,11 +1489,11 @@
       font-size: 13px;
       font-weight: 800;
       color: var(--text-muted);
-      position: relative;
+      background: transparent;
+      transition: color 0.24s ease, transform 0.14s ease;
     }
 
     .nav-tab.active {
-      background: var(--sage-soft);
       color: var(--sage-strong);
     }
 
@@ -1533,11 +1692,13 @@
       </div>
 
       <div class="mind-controls-row">
-        <div class="segmented-switch" role="tablist" aria-label="نحوه نمایش دغدغه‌ها">
+        <div class="segmented-switch sliding-group" id="mindViewSwitch" role="tablist" aria-label="نحوه نمایش دغدغه‌ها">
+          <span class="sliding-pill" aria-hidden="true"></span>
           <button type="button" class="seg-btn active" data-mind-view="deck">✨ دک شناور</button>
           <button type="button" class="seg-btn" data-mind-view="list">📑 همه کارت‌ها</button>
         </div>
-        <div class="segmented-switch" role="tablist" aria-label="فیلتر وضعیت دغدغه‌ها">
+        <div class="segmented-switch sliding-group" id="mindStatusSwitch" role="tablist" aria-label="فیلتر وضعیت دغدغه‌ها">
+          <span class="sliding-pill" aria-hidden="true"></span>
           <button type="button" class="seg-btn active" data-mind-status="active">در جریان</button>
           <button type="button" class="seg-btn" data-mind-status="resolved">حل‌شده</button>
         </div>
@@ -1576,7 +1737,11 @@
 
       <div class="todo-add-box">
         <input type="text" class="text-input" id="newTodoTitleInput" placeholder="چه کاری رو می‌خوای انجام بدی؟" autocomplete="off" />
-        <textarea class="text-area hidden" id="newTodoDescInput" placeholder="شرح کار (جزئیات، نکات، مراحل یا لینک...)"></textarea>
+        <div class="collapsible-wrap" id="newTodoDescWrap">
+          <div class="collapsible-inner">
+            <textarea class="text-area" id="newTodoDescInput" placeholder="شرح کار (جزئیات، نکات، مراحل یا لینک...)"></textarea>
+          </div>
+        </div>
         <div class="prio-picker" id="newTodoPrioPicker" aria-label="انتخاب اولویت کار">
           <button type="button" class="prio-pill" data-prio="important">🔥 مهم</button>
           <button type="button" class="prio-pill" data-prio="very_important">🚨 خیلی مهم</button>
@@ -1588,7 +1753,8 @@
         </div>
       </div>
 
-      <div class="filter-pills" id="todoFilterPills">
+      <div class="filter-pills sliding-group" id="todoFilterPills">
+        <span class="sliding-pill tone-filter" aria-hidden="true"></span>
         <button type="button" class="filter-pill active" data-todo-filter="active">در جریان</button>
         <button type="button" class="filter-pill" data-todo-filter="urgent">⚡ همین الان</button>
         <button type="button" class="filter-pill" data-todo-filter="very_important">🚨 خیلی مهم</button>
@@ -1604,7 +1770,8 @@
 
   <!-- نوار ناوبری پایین -->
   <nav class="bottom-nav" aria-label="منوی اصلی">
-    <div class="bottom-nav-inner">
+    <div class="bottom-nav-inner sliding-group" id="bottomNavBar">
+      <span class="sliding-pill tone-nav" aria-hidden="true"></span>
       <button type="button" class="nav-tab active" data-tab="mind">
         <span>💭</span>
         <span>ذهنِ من</span>
@@ -1814,7 +1981,7 @@
        ===================================================================== */
     function createInitialData() {
       return {
-        version: 2,
+        version: 3,
         theme: 'light',
         activeTab: 'mind',
         mindView: 'deck',
@@ -1877,7 +2044,77 @@
     let editTodoPriority = 'none';
     let openPrioMenuTodoId = null;
     let frozenTodoOrderIds = null;
+    let lastAddedTodoId = null;
+    let lastAddedNoteId = null;
     let toastTimer = null;
+
+    /* =====================================================================
+       سیستم انیمیشن نرم (Sliding Indicator Pills + Row Exit + Micro-Pop)
+       ===================================================================== */
+    function syncSlidingPill(containerOrId, activeSelector, toneClass = '', instant = false) {
+      const container = typeof containerOrId === 'string'
+        ? document.getElementById(containerOrId)
+        : containerOrId;
+      if (!container) return;
+      const pill = container.querySelector(':scope > .sliding-pill');
+      if (!pill) return;
+      const activeEl = container.querySelector(activeSelector);
+      if (!activeEl || container.offsetParent === null) {
+        pill.style.opacity = '0';
+        return;
+      }
+      if (instant) pill.classList.add('no-anim');
+      pill.classList.remove('tone-amber', 'tone-orange', 'tone-crimson', 'tone-crimson-soft', 'tone-orange-soft', 'tone-amber-soft');
+      if (toneClass) pill.classList.add(toneClass);
+
+      const x = activeEl.offsetLeft;
+      const y = activeEl.offsetTop;
+      const w = activeEl.offsetWidth;
+      const h = activeEl.offsetHeight;
+      pill.style.width = `${w}px`;
+      pill.style.height = `${h}px`;
+      pill.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      pill.style.opacity = '1';
+
+      if (instant) {
+        void pill.offsetWidth;
+        pill.classList.remove('no-anim');
+      }
+    }
+
+    function getTodoFilterTone(filterKey) {
+      if (filterKey === 'urgent') return 'tone-crimson-soft';
+      if (filterKey === 'very_important') return 'tone-orange-soft';
+      if (filterKey === 'important') return 'tone-amber-soft';
+      return '';
+    }
+
+    function syncAllSlidingPills(instant = false) {
+      syncSlidingPill('bottomNavBar', '.nav-tab.active', '', instant);
+      syncSlidingPill('mindViewSwitch', '.seg-btn.active', '', instant);
+      syncSlidingPill('mindStatusSwitch', '.seg-btn.active', '', instant);
+      syncSlidingPill('todoFilterPills', '.filter-pill.active', getTodoFilterTone(state.todoFilter), instant);
+    }
+
+    function animateRowExit(el, onDone) {
+      if (!el) {
+        if (typeof onDone === 'function') onDone();
+        return;
+      }
+      el.style.maxHeight = `${el.offsetHeight + 8}px`;
+      void el.offsetHeight;
+      el.classList.add('row-exit-delete');
+      setTimeout(() => {
+        if (typeof onDone === 'function') onDone();
+      }, 270);
+    }
+
+    function triggerPop(el) {
+      if (!el) return;
+      el.classList.remove('prio-pop');
+      void el.offsetWidth;
+      el.classList.add('prio-pop');
+    }
     let undoCallback = null;
 
     function saveState() {
@@ -2113,6 +2350,10 @@
 
       if (isDeck) renderMindDeck();
       else renderMindList();
+      requestAnimationFrame(() => {
+        syncSlidingPill('mindViewSwitch', '.seg-btn.active');
+        syncSlidingPill('mindStatusSwitch', '.seg-btn.active');
+      });
     }
 
     function renderTodos() {
@@ -2158,18 +2399,23 @@
         return;
       }
 
+      const addedIdNow = lastAddedTodoId;
+      lastAddedTodoId = null;
+
       container.innerHTML = filtered.map(({ todo, prio }) => {
         const hasDesc = !!(todo.desc && todo.desc.trim());
         const meta = PRIORITY_META[prio];
         const prioCardCls = prio !== 'none' ? `prio-${prio}` : '';
         const prioBtnCls = prio !== 'none' ? `prio-btn-${prio}` : '';
+        const isTrayOpen = openPrioMenuTodoId === todo.id;
+        const enterCls = addedIdNow && todo.id === addedIdNow ? 'row-enter' : '';
         const prioBadgeHtml = prio !== 'none' && !todo.done
           ? (prio === 'urgent'
-              ? `<span class="mini-badge prio-urgent"><span class="urgent-dot" aria-hidden="true"></span>${meta.label}</span>`
-              : `<span class="mini-badge prio-${prio}">${meta.label}</span>`)
+              ? `<span class="mini-badge prio-urgent" data-prio-badge><span class="urgent-dot" aria-hidden="true"></span>${meta.label}</span>`
+              : `<span class="mini-badge prio-${prio}" data-prio-badge>${meta.label}</span>`)
           : '';
         return `
-          <article class="todo-card ${prioCardCls} ${todo.done ? 'is-done' : ''}" data-todo-id="${todo.id}">
+          <article class="todo-card ${prioCardCls} ${todo.done ? 'is-done' : ''} ${enterCls}" data-todo-id="${todo.id}">
             <div class="todo-top">
               <div class="todo-main">
                 <button type="button" class="todo-check" data-todo-action="toggle-done" aria-label="تیک انجام شد">✓</button>
@@ -2188,33 +2434,54 @@
                 <button type="button" class="mini-icon-btn danger" data-todo-action="delete" title="حذف">🗑️</button>
               </div>
             </div>
-            ${openPrioMenuTodoId === todo.id ? `
-              <div class="todo-prio-tray" role="group" aria-label="انتخاب سطح اولویت">
-                <div class="todo-prio-tray-head">
-                  <span>اولویت رو انتخاب کن (کارت تا تأیید جابه‌جا نمی‌شه):</span>
-                  <button type="button" class="todo-prio-done-btn" data-todo-action="close-prio-menu">✓ ثبت و مرتب‌سازی</button>
+            <div class="collapsible-wrap ${isTrayOpen ? 'open' : ''}" data-prio-tray-wrap>
+              <div class="collapsible-inner">
+                <div class="todo-prio-tray" role="group" aria-label="انتخاب سطح اولویت">
+                  <div class="todo-prio-tray-head">
+                    <span>اولویت رو انتخاب کن (کارت تا تأیید جابه‌جا نمی‌شه):</span>
+                    <button type="button" class="todo-prio-done-btn" data-todo-action="close-prio-menu">✓ ثبت و مرتب‌سازی</button>
+                  </div>
+                  <div class="prio-picker">
+                    <button type="button" class="prio-pill ${prio === 'none' ? 'active' : ''}" data-todo-action="set-prio" data-prio="none">عادی</button>
+                    <button type="button" class="prio-pill ${prio === 'important' ? 'active' : ''}" data-todo-action="set-prio" data-prio="important">🔥 مهم</button>
+                    <button type="button" class="prio-pill ${prio === 'very_important' ? 'active' : ''}" data-todo-action="set-prio" data-prio="very_important">🚨 خیلی مهم</button>
+                    <button type="button" class="prio-pill ${prio === 'urgent' ? 'active' : ''}" data-todo-action="set-prio" data-prio="urgent">⚡ همین الان انجام بده!</button>
+                  </div>
                 </div>
-                <div class="prio-picker">
-                  <button type="button" class="prio-pill ${prio === 'none' ? 'active' : ''}" data-todo-action="set-prio" data-prio="none">عادی</button>
-                  <button type="button" class="prio-pill ${prio === 'important' ? 'active' : ''}" data-todo-action="set-prio" data-prio="important">🔥 مهم</button>
-                  <button type="button" class="prio-pill ${prio === 'very_important' ? 'active' : ''}" data-todo-action="set-prio" data-prio="very_important">🚨 خیلی مهم</button>
-                  <button type="button" class="prio-pill ${prio === 'urgent' ? 'active' : ''}" data-todo-action="set-prio" data-prio="urgent">⚡ همین الان انجام بده!</button>
+              </div>
+            </div>
+            ${hasDesc ? `
+              <div class="collapsible-wrap ${todo.expanded ? 'open' : ''}" data-desc-wrap>
+                <div class="collapsible-inner">
+                  <div class="todo-desc-box">${escapeHtml(todo.desc)}</div>
                 </div>
               </div>
             ` : ''}
-            ${hasDesc && todo.expanded ? `<div class="todo-desc-box">${escapeHtml(todo.desc)}</div>` : ''}
           </article>
         `;
       }).join('');
+
+      requestAnimationFrame(() => {
+        syncSlidingPill('todoFilterPills', '.filter-pill.active', getTodoFilterTone(state.todoFilter));
+      });
     }
 
-    function renderTabs() {
+    function renderTabs(animate = false) {
       const isMind = state.activeTab !== 'todo';
-      document.getElementById('tabMind').classList.toggle('hidden', !isMind);
-      document.getElementById('tabTodo').classList.toggle('hidden', isMind);
+      const mindEl = document.getElementById('tabMind');
+      const todoEl = document.getElementById('tabTodo');
+      mindEl.classList.toggle('hidden', !isMind);
+      todoEl.classList.toggle('hidden', isMind);
+      const activeSection = isMind ? mindEl : todoEl;
+      if (animate) {
+        activeSection.classList.remove('tab-animate-in');
+        void activeSection.offsetWidth;
+        activeSection.classList.add('tab-animate-in');
+      }
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === (isMind ? 'mind' : 'todo'));
       });
+      requestAnimationFrame(() => syncAllSlidingPills(false));
     }
 
     function renderAll() {
@@ -2287,8 +2554,10 @@
       if (!notes.length) {
         tl.innerHTML = `<div style="font-size:12px; color:var(--text-light); padding:6px 0;">هنوز یادداشت پیگیری ثبت نشده؛ هر وقت فکر جدیدی به ذهنت رسید زیرش بنویس.</div>`;
       } else {
+        const newNoteId = lastAddedNoteId;
+        lastAddedNoteId = null;
         tl.innerHTML = notes.map(n => `
-          <div class="timeline-item">
+          <div class="timeline-item ${newNoteId && n.id === newNoteId ? 'row-enter' : ''}">
             <div class="timeline-item-meta">${escapeHtml(n.at || '')}</div>
             <div class="timeline-item-text">${escapeHtml(n.text)}</div>
           </div>
@@ -2344,7 +2613,7 @@
       const payload = {
         app: 'zehnyar',
         mode: 'local',
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -2393,9 +2662,13 @@
        ===================================================================== */
     function bindEvents() {
       document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const btn = document.getElementById('themeToggleBtn');
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         saveState();
         applyTheme();
+        btn.classList.remove('theme-spin');
+        void btn.offsetWidth;
+        btn.classList.add('theme-spin');
       });
 
       document.getElementById('openBackupBtn').addEventListener('click', () => {
@@ -2415,10 +2688,14 @@
 
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (state.activeTab === btn.dataset.tab) return;
+          openPrioMenuTodoId = null;
+          frozenTodoOrderIds = null;
           state.activeTab = btn.dataset.tab;
           saveState();
-          renderTabs();
+          renderTabs(true);
           if (state.activeTab === 'mind') renderMindSection();
+          else renderTodos();
         });
       });
 
@@ -2483,7 +2760,10 @@
         const frontCard = document.querySelector('.mind-float-card[data-pos="0"]');
         if (frontCard) frontCard.classList.toggle('is-paused', !deckPlaying);
       });
-      window.addEventListener('resize', syncPerimeterSvgGeometry);
+      window.addEventListener('resize', () => {
+        syncPerimeterSvgGeometry();
+        syncAllSlidingPills(true);
+      });
 
       document.getElementById('deckDots').addEventListener('click', e => {
         const dot = e.target.closest('[data-jump-dot]');
@@ -2563,7 +2843,9 @@
         const card = state.mindCards.find(c => c.id === viewingMindId);
         if (!card) return;
         if (!Array.isArray(card.notes)) card.notes = [];
-        card.notes.unshift({ id: makeId(), text: txt, at: nowFaLabel() });
+        const nid = makeId();
+        lastAddedNoteId = nid;
+        card.notes.unshift({ id: nid, text: txt, at: nowFaLabel() });
         saveState();
         openMindDetail(card.id);
         renderMindSection();
@@ -2596,13 +2878,14 @@
       });
 
       const descBox = document.getElementById('newTodoDescInput');
+      const descWrap = document.getElementById('newTodoDescWrap');
       const descToggleBtn = document.getElementById('toggleNewTodoDescBtn');
 
       descToggleBtn.addEventListener('click', () => {
-        const isOpen = !descBox.classList.contains('hidden');
-        descBox.classList.toggle('hidden', isOpen);
-        descToggleBtn.classList.toggle('active', !isOpen);
-        if (!isOpen) descBox.focus();
+        const willOpen = !descWrap.classList.contains('open');
+        descWrap.classList.toggle('open', willOpen);
+        descToggleBtn.classList.toggle('active', willOpen);
+        if (willOpen) setTimeout(() => descBox.focus(), 140);
       });
 
       document.getElementById('newTodoPrioPicker').addEventListener('click', e => {
@@ -2629,8 +2912,10 @@
           return;
         }
         const desc = descBox.value.trim();
+        const tid = makeId();
+        lastAddedTodoId = tid;
         state.todos.unshift({
-          id: makeId(),
+          id: tid,
           title,
           desc,
           priority: newTodoPriority,
@@ -2642,7 +2927,7 @@
         });
         titleInp.value = '';
         descBox.value = '';
-        descBox.classList.add('hidden');
+        descWrap.classList.remove('open');
         descToggleBtn.classList.remove('active');
         newTodoPriority = 'none';
         syncPrioPickerUI('newTodoPrioPicker', 'none');
@@ -2711,42 +2996,90 @@
             setTimeout(() => renderTodos(), 460);
           }
         } else if (act === 'toggle-prio-menu') {
+          const trayWrap = card.querySelector('[data-prio-tray-wrap]');
           if (openPrioMenuTodoId === todo.id) {
             openPrioMenuTodoId = null;
             frozenTodoOrderIds = null;
+            if (trayWrap) trayWrap.classList.remove('open');
+            setTimeout(() => renderTodos(), 220);
           } else {
+            document.querySelectorAll('#todoListContainer [data-prio-tray-wrap].open').forEach(w => w.classList.remove('open'));
             const visibleCards = Array.from(document.querySelectorAll('#todoListContainer .todo-card'));
             frozenTodoOrderIds = visibleCards.map(el => el.dataset.todoId);
             openPrioMenuTodoId = todo.id;
+            if (trayWrap) trayWrap.classList.add('open');
+            triggerPop(btn);
           }
-          renderTodos();
         } else if (act === 'set-prio') {
           const chosen = btn.dataset.prio;
           if (PRIORITY_META[chosen]) {
             todo.priority = chosen;
             todo.important = chosen !== 'none';
             saveState();
-            renderTodos();
+            // به‌روزرسانی نرم و درجای کارت بدون بازسازی لیست
+            card.classList.remove('prio-important', 'prio-very_important', 'prio-urgent');
+            if (chosen !== 'none') card.classList.add(`prio-${chosen}`);
+            const meta = PRIORITY_META[chosen];
+            const prioIconBtn = card.querySelector('[data-todo-action="toggle-prio-menu"]');
+            if (prioIconBtn) {
+              prioIconBtn.classList.remove('prio-btn-important', 'prio-btn-very_important', 'prio-btn-urgent');
+              if (chosen !== 'none') prioIconBtn.classList.add(`prio-btn-${chosen}`);
+              prioIconBtn.textContent = meta.icon;
+              prioIconBtn.title = `انتخاب اولویت (${meta.short})`;
+              triggerPop(prioIconBtn);
+            }
+            const badgesWrap = card.querySelector('.todo-badges');
+            const existingBadge = badgesWrap ? badgesWrap.querySelector('[data-prio-badge]') : null;
+            if (existingBadge) existingBadge.remove();
+            if (badgesWrap && chosen !== 'none' && !todo.done) {
+              const badgeHtml = chosen === 'urgent'
+                ? `<span class="mini-badge prio-urgent prio-pop" data-prio-badge><span class="urgent-dot" aria-hidden="true"></span>${meta.label}</span>`
+                : `<span class="mini-badge prio-${chosen} prio-pop" data-prio-badge>${meta.label}</span>`;
+              badgesWrap.insertAdjacentHTML('afterbegin', badgeHtml);
+            }
+            card.querySelectorAll('.todo-prio-tray [data-prio]').forEach(pBtn => {
+              pBtn.classList.toggle('active', pBtn.dataset.prio === chosen);
+            });
+            triggerPop(btn);
           }
         } else if (act === 'close-prio-menu') {
+          const trayWrap = card.querySelector('[data-prio-tray-wrap]');
           openPrioMenuTodoId = null;
           frozenTodoOrderIds = null;
-          renderTodos();
-          showToast('اولویت ثبت و لیست مرتب شد ✓');
+          if (trayWrap) trayWrap.classList.remove('open');
+          setTimeout(() => {
+            renderTodos();
+            showToast('اولویت ثبت و لیست مرتب شد ✓');
+          }, 220);
         } else if (act === 'toggle-desc') {
           todo.expanded = !todo.expanded;
           saveState();
-          renderTodos();
+          const descWrapEl = card.querySelector('[data-desc-wrap]');
+          if (descWrapEl) {
+            descWrapEl.classList.toggle('open', todo.expanded);
+            btn.textContent = todo.expanded ? '▲ بستن شرح' : '📝 مشاهده شرح کار';
+          } else {
+            renderTodos();
+          }
         } else if (act === 'edit') {
           openTodoEdit(todo.id);
         } else if (act === 'delete') {
-          const removed = state.todos.splice(idx, 1)[0];
-          saveState();
-          renderTodos();
-          showToast(`«${removed.title}» حذف شد`, () => {
-            state.todos.splice(idx, 0, removed);
+          animateRowExit(card, () => {
+            const curIdx = state.todos.findIndex(t => t.id === todo.id);
+            if (curIdx === -1) return;
+            const removed = state.todos.splice(curIdx, 1)[0];
+            if (openPrioMenuTodoId === todo.id) {
+              openPrioMenuTodoId = null;
+              frozenTodoOrderIds = null;
+            }
             saveState();
             renderTodos();
+            showToast(`«${removed.title}» حذف شد`, () => {
+              lastAddedTodoId = removed.id;
+              state.todos.splice(curIdx, 0, removed);
+              saveState();
+              renderTodos();
+            });
           });
         }
       });
@@ -2825,6 +3158,10 @@
     loadState();
     bindEvents();
     renderAll();
+    requestAnimationFrame(() => syncAllSlidingPills(true));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => syncAllSlidingPills(true));
+    }
     startDeckTicker();
   </script>
 </body>
